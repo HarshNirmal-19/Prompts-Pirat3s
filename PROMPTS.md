@@ -1074,21 +1074,32 @@ The overall design should communicate learning, challenges, opportunity and stud
 
 # 2. Landing Page Design Refinement
 
-i want the to be more focused for the mobile interface designed mobile-first (390px), with desktop as a secondary consideration.
+--> i want the to be more focused for the mobile interface designed mobile-first (390px), with desktop as a secondary consideration.
 
-the nav bar should contain the proper tabs named by - student dashboard , challenges and stories and remove the start day one button from the nav bar and insted of that replace it bt it by a proper drop down button which conatins the same student dashboard , challenges and stories. 
 
-Improve the ABTalks landing page UI.
+--> when i am viewing it in the size of mobile frame with mobile-first (390px),  the nav bar is not geting adjusted by it self i want when it get view in mobile the tabs should be not shown in the navbar only the explore bar menu should come 
 
-Make the typography more modern and bold, improve spacing and visual hierarchy, maintain the dark background and neon green accent color.
+--> the nav bar should contain the proper tabs named by - student dashboard , challenges and stories and remove the start day one button from the nav bar and insted of that replace it bt it by a proper drop down button which conatins the same student dashboard , challenges and stories. 
 
-Make the hero section visually strong and centered.
+--> when i am viewing it in the size of mobile frame with mobile-first (390px),  the nav bar is not geting adjusted by it self i want when it get view in mobile the tabs should be not shown in the navbar only the explore bar menu should come 
 
-Ensure that the navigation, buttons and content look polished and consistent.
+--> edit the button name as the join today also remove the  text written // build for college schedules . 100 % project based 
 
-Make the design responsive without breaking the desktop layout.
+--> remove the text of the student dash board challenges stories and re arrange the social icons properly with the hover effect to the social icon of gloomy effect 
 
----
+--> update the twitter icon with the latest icon of the X and keep other this the same dont change any thing else just the icon of twitter as said 
+
+
+// Improve the ABTalks landing page UI.
+
+   Make the typography more modern and bold, improve spacing and visual hierarchy, maintain the dark background and neon green accent color.
+
+   Make the hero section visually strong and centered.
+
+   Ensure that the navigation, buttons and content look polished and consistent.
+
+   Make the design responsive without breaking the desktop layout.
+ 
 
 # 3. Student Dashboard
 
