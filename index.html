@@ -2,746 +2,535 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>ABTalks — Futuristic 60-Day Challenge for College Developers</title>
-  <meta name="description" content="Turn 60 days of consistent coding into visible proof of work. Build. Prove. Share. Repeat. Built for Indian college schedules.">
-  <meta name="theme-color" content="#09090b">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABTalks — Futuristic 60-Day Developer Challenge Platform</title>
+  <meta name="description" content="Turn 60 days of consistent coding into visible proof of work. Learn in-demand skills, build real projects, and get noticed by top tech recruiters.">
+  <meta name="theme-color" content="#09090B">
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rubik+Dirt&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="/src/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="src/style.css">
 </head>
-<body class="bg-dark text-light antialiased">
-  
-  <!-- SVG Filter for Distressed / Grunge Edge Texture -->
+<body>
+
+  <!-- SVG Grunge Distortion Filter for Handwritten Logo Character -->
   <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
     <defs>
       <filter id="grunge-distort">
-        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
 
-  <!-- Subtle Background Grid & Ambient Particle Canvas -->
+  <!-- Ambient Grid & Glow Background -->
   <div class="bg-grid-overlay" aria-hidden="true"></div>
   <div class="ambient-glow glow-top-left" aria-hidden="true"></div>
-  <div class="ambient-glow glow-bottom-right" aria-hidden="true"></div>
+  <div class="ambient-glow glow-center-right" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom-left" aria-hidden="true"></div>
   <canvas id="hero-constellation-canvas" class="constellation-canvas" aria-hidden="true"></canvas>
 
-  <!-- Persistent Header / Navigation -->
+  <!-- 1. STICKY NAVIGATION BAR -->
   <header class="navbar-sticky">
-    <div class="nav-container">
-      <a href="#" class="nav-brand">
+    <div class="container nav-container">
+      <!-- Brand Logo -->
+      <a href="index.html" class="nav-brand" aria-label="ABTalks Home">
         <span class="brand-node"></span>
         <span class="brand-name">ABTALKS</span>
       </a>
 
+      <!-- Desktop Center Links (HIDDEN ON MOBILE <768px) -->
       <nav class="nav-links desktop-only" aria-label="Main Navigation">
-        <a href="#proof-wall">Student Dashboard</a>
-        <a href="#constellation">Challenges</a>
-        <a href="#stories">Stories</a>
+        <a href="dashboard.html" class="nav-link">Student Dashboard</a>
+        <a href="#challenges" class="nav-link">Challenges</a>
+        <a href="#stories" class="nav-link">Stories</a>
       </nav>
 
+      <!-- Nav Actions (Sign In + Explore Menu Dropdown on Mobile & Desktop) -->
       <div class="nav-actions">
-        <button id="btn-signin-nav" class="btn-primary-sm btn-signin">Sign In</button>
-        <button id="mobile-menu-toggle" class="mobile-only menu-btn" aria-label="Toggle Menu">
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </button>
-      </div>
-    </div>
+        <a href="dashboard.html" class="btn-secondary nav-signin-btn">Sign In</a>
 
-    <!-- Mobile Drawer Menu -->
-    <div id="mobile-menu-drawer" class="mobile-drawer">
-      <a href="#proof-wall" class="drawer-link">Student Dashboard</a>
-      <a href="#constellation" class="drawer-link">Challenges</a>
-      <a href="#stories" class="drawer-link">Stories</a>
-      <div class="drawer-footer">
-        <button class="btn-primary w-full btn-signin">Sign In</button>
+        <!-- Explore Dropdown Menu Button (Mobile & Desktop) -->
+        <div class="nav-dropdown-wrapper">
+          <button id="nav-dropdown-toggle" class="btn-primary btn-dropdown" aria-expanded="false" aria-haspopup="true">
+            <span>Explore</span>
+            <svg class="dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+
+          <!-- Dropdown Glass Card Menu -->
+          <div id="nav-dropdown-menu" class="dropdown-menu glass-card" aria-label="Explore Dropdown Menu">
+            <a href="dashboard.html" class="dropdown-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+              <span>Student Dashboard</span>
+              <span class="item-arrow">→</span>
+            </a>
+            <a href="#challenges" class="dropdown-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/></svg>
+              <span>Challenges</span>
+              <span class="item-arrow">→</span>
+            </a>
+            <a href="#stories" class="dropdown-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              <span>Stories</span>
+              <span class="item-arrow">→</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Wrapper -->
-  <main class="page-wrapper">
+  <!-- MAIN LANDING PAGE CONTENT -->
+  <main>
 
-    <!-- HERO SECTION -->
+    <!-- 2. HERO SECTION -->
     <section class="hero-section" id="hero">
-      <div class="hero-content">
-        <div class="hero-pre-headline text-center">
-          <span class="mono-label text-lime">Learn skills. Build proof. Get noticed.</span>
-        </div>
-
-        <h1 class="hero-title kinetic-title">
-          <span>WHERE LEARNING</span><br>
-          <span class="text-gradient-lime">MEETS OPPORTUNITY</span>
-        </h1>
-
-        <p class="hero-subtitle">
-          ABTalks turns your ambition into action with structured 60-day challenges designed to help you learn in-demand skills, build real projects, and create proof of what you can do.
-        </p>
-
-        <div class="hero-cta-group">
-          <button class="btn-primary btn-glow btn-open-modal">
-            <span>START DAY 01 &rarr;</span>
-          </button>
-          <p class="hero-subtext">Built for college schedules. Beginner friendly.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 01 — 60 -> 1 INTERACTIVE COMPRESSION -->
-    <section class="section compression-section" id="compression">
-      <div class="compression-container">
-        <div class="section-label mono-label text-violet">PSYCHOLOGICAL RESET</div>
-        
-        <div class="compression-display">
-          <div id="compression-counter" class="big-counter text-gradient-purple">60 DAYS</div>
-          <p class="compression-subtitle">Sounds like a heavy lifetime commitment...</p>
-        </div>
-
-        <div class="compression-controls">
-          <button class="step-btn active" data-target="60">60 DAYS</button>
-          <button class="step-btn" data-target="30">30 DAYS</button>
-          <button class="step-btn" data-target="10">10 DAYS</button>
-          <button class="step-btn btn-highlight" data-target="1">1 DAY</button>
-        </div>
-
-        <div class="reveal-message">
-          <h2 id="compression-reveal-headline" class="reveal-headline text-lime">
-            YOU ONLY HAVE TO DO TODAY.
-          </h2>
-          <p class="reveal-subtext">No 60-day pressure. Just show up for 40 minutes today.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 02 — BUILD / PROVE / SHARE / REPEAT -->
-    <section class="section flow-loop-section" id="how-it-works">
-      <div class="section-header text-center">
-        <span class="mono-label text-lime">THE DAILY PROTOCOL</span>
-        <h2 class="section-title">THE 4-STEP REPEAT ENGINE</h2>
-      </div>
-
-      <div class="kinetic-words-wrapper">
-        <div class="kinetic-word-row" id="k-build"><span class="k-word">BUILD.</span></div>
-        <div class="kinetic-word-row" id="k-prove"><span class="k-word">PROVE.</span></div>
-        <div class="kinetic-word-row" id="k-share"><span class="k-word">SHARE.</span></div>
-        <div class="kinetic-word-row" id="k-repeat"><span class="k-word text-gradient-lime">REPEAT.</span></div>
-      </div>
-
-      <div class="protocol-interactive-grid">
-        <div class="glass-card protocol-card hover-glow active" data-step="1">
-          <div class="step-num mono-label">01</div>
-          <h3 class="protocol-title">BUILD</h3>
-          <p class="protocol-desc">Build something real. Write 20-40 lines of functional code daily.</p>
-          <span class="protocol-badge text-lime">~25 MINS</span>
-        </div>
-
-        <div class="glass-card protocol-card hover-glow" data-step="2">
-          <div class="step-num mono-label">02</div>
-          <h3 class="protocol-title">PROVE</h3>
-          <p class="protocol-desc">Push your code to GitHub. Turn effort into green square proof.</p>
-          <span class="protocol-badge text-violet">~5 MINS</span>
-        </div>
-
-        <div class="glass-card protocol-card hover-glow" data-step="3">
-          <div class="step-num mono-label">03</div>
-          <h3 class="protocol-title">SHARE</h3>
-          <p class="protocol-desc">Post what you learned on LinkedIn/X. Document your builder journey.</p>
-          <span class="protocol-badge text-orange">~10 MINS</span>
-        </div>
-
-        <div class="glass-card protocol-card hover-glow" data-step="4">
-          <div class="step-num mono-label">04</div>
-          <h3 class="protocol-title">REPEAT</h3>
-          <p class="protocol-desc">Sleep, recharge, and return tomorrow for Day 02.</p>
-          <span class="protocol-badge text-lime">EVERY DAY</span>
-        </div>
-      </div>
-
-      <div class="protocol-summary-banner glass-card text-center">
-        <p class="summary-text">
-          <strong>Build something.</strong> Push it to GitHub. Share what you learned. <strong>Come back tomorrow.</strong>
-        </p>
-      </div>
-    </section>
-
-    <!-- SECTION 03 — 60 DAYS SOUNDS LIKE A LOT -->
-    <section class="section sound-lot-section">
-      <div class="sound-lot-grid">
-        <div class="sound-text-col">
-          <span class="mono-label text-orange">MENTAL RELIEF</span>
-          <h2 class="title-huge">
-            60 DAYS<br>
-            <span class="text-dim">SOUNDS LIKE A LOT.</span>
-          </h2>
-          <h3 class="title-sub-counter text-lime">
-            YOU DON'T HAVE TO<br>DO 60 DAYS TODAY.
-          </h3>
-          <p class="sound-copy">
-            The secret to consistency isn't forcing a massive 60-day vow. It's making today so manageable that skipping makes zero sense.
-          </p>
-        </div>
-
-        <div class="sound-card-col">
-          <div class="glass-card today-counter-card">
-            <div class="today-header">
-              <span class="today-title">TODAY'S WORKLOAD</span>
-              <span class="today-status-badge">MICRO-COMMITMENT</span>
-            </div>
-            
-            <div class="today-metrics-list">
-              <div class="metric-row">
-                <span class="metric-icon text-lime">&check;</span>
-                <span class="metric-val mono-val">01</span>
-                <span class="metric-label">BUILD (Single Feature)</span>
-              </div>
-              <div class="metric-row">
-                <span class="metric-icon text-violet">&check;</span>
-                <span class="metric-val mono-val">01</span>
-                <span class="metric-label">COMMIT (Git Push)</span>
-              </div>
-              <div class="metric-row">
-                <span class="metric-icon text-orange">&check;</span>
-                <span class="metric-val mono-val">01</span>
-                <span class="metric-label">POST (2-line summary)</span>
-              </div>
-            </div>
-
-            <div class="today-time-total">
-              <span class="time-label">TOTAL TIME REQUIRED</span>
-              <span class="time-val mono-val text-gradient-lime">~30&ndash;45 MINUTES</span>
-            </div>
-
-            <button class="btn-primary w-full btn-glow btn-open-modal">I CAN DO TODAY &rarr;</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 04 — COLLEGE REALITY (EMPATHY & MINIMUM DAY) -->
-    <section class="section college-reality-section" id="college-reality">
-      <div class="college-scenario-container">
-        <div class="late-night-box glass-card">
-          <div class="box-bar">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="box-title">hostel_room_2347.sh</span>
-          </div>
-
-          <div class="box-body">
-            <div class="time-stamp mono-val text-orange">23:47 IST</div>
-            
-            <div class="tasks-checklist">
-              <div class="check-item done"><span>ASSIGNMENT</span> <span class="check-icon">&check;</span></div>
-              <div class="check-item done"><span>COLLEGE LECTURES</span> <span class="check-icon">&check;</span></div>
-              <div class="check-item done"><span>MESS DINNER</span> <span class="check-icon">&check;</span></div>
-            </div>
-
-            <div class="inner-thought-quote">
-              &ldquo;I'm exhausted... Should I just code tomorrow?&rdquo;
-            </div>
-          </div>
-        </div>
-
-        <div class="minimum-day-transition text-center">
-          <div class="mono-label text-lime">LOW ENERGY NIGHT?</div>
-          <h2 class="section-title text-gradient-lime">DO THE MINIMUM.</h2>
-
-          <div class="min-day-cards">
-            <div class="min-card glass-card">
-              <span class="min-time mono-val text-lime">15 min</span>
-              <span class="min-action">Understand</span>
-              <p class="min-sub">Read project brief & scaffold main function</p>
-            </div>
-            <div class="min-card glass-card">
-              <span class="min-time mono-val text-violet">20 min</span>
-              <span class="min-action">Build</span>
-              <p class="min-sub">Code basic working logic without styling</p>
-            </div>
-            <div class="min-card glass-card">
-              <span class="min-time mono-val text-orange">5 min</span>
-              <span class="min-action">Prove</span>
-              <p class="min-sub">Git commit & 1-sentence post</p>
-            </div>
-          </div>
-
-          <div class="min-total-bar glass-card">
-            <span class="min-total-label">MINIMUM DAY TOTAL:</span>
-            <span class="min-total-val mono-val text-lime">~40 MINUTES</span>
-          </div>
-
-          <button class="btn-primary btn-glow btn-open-modal">START MINIMUM DAY &rarr;</button>
-
-          <p class="empathy-note text-dim">
-            &ldquo;Consistency doesn't mean perfect days. It means continuing.&rdquo;
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 05 — THE 60-DAY CONSTELLATION MAP -->
-    <section class="section constellation-map-section" id="constellation">
-      <div class="section-header text-center">
-        <span class="mono-label text-lime">INTERACTIVE ROADMAP</span>
-        <h2 class="section-title">THE 60-DAY CONSTELLATION</h2>
-        <p class="section-subtitle">Tap any milestone node to preview what you'll build.</p>
-      </div>
-
-      <div class="milestones-track-wrapper">
-        <div class="floating-hud-badge glass-card">
-          <span class="hud-day text-lime mono-val">DAY 12 / 60</span>
-          <span class="hud-divider">|</span>
-          <span class="hud-streak text-orange mono-val">🔥 11 DAY MOMENTUM</span>
-        </div>
-
-        <div class="nodes-timeline-container">
-          <div class="timeline-line"></div>
+      <div class="container">
+        <div class="hero-content reveal-on-scroll">
           
-          <div class="milestone-node active hover-scale" data-day="01">
-            <div class="node-circle"><span class="inner">01</span></div>
-            <div class="node-info">
-              <span class="node-title">START</span>
-              <span class="node-sub">Profile Analyzer</span>
-            </div>
+          <div class="hero-pre-headline">
+            <span class="mono-label text-lime">LEARN SKILLS. BUILD PROOF. GET NOTICED.</span>
           </div>
 
-          <div class="milestone-node active hover-scale" data-day="07">
-            <div class="node-circle fire"><span class="inner">07</span></div>
-            <div class="node-info">
-              <span class="node-title">MOMENTUM 🔥</span>
-              <span class="node-sub">API Gateway</span>
-            </div>
-          </div>
+          <h1 class="hero-title">
+            WHERE<br>
+            LEARNING<br>
+            MEETS<br>
+            <span class="text-gradient-lime">OPPORTUNITY</span>
+          </h1>
 
-          <div class="milestone-node active hover-scale" data-day="15">
-            <div class="node-circle"><span class="inner">15</span></div>
-            <div class="node-info">
-              <span class="node-title">BUILDER</span>
-              <span class="node-sub">DB Schema Engine</span>
-            </div>
-          </div>
-
-          <div class="milestone-node hover-scale" data-day="30">
-            <div class="node-circle"><span class="inner">30</span></div>
-            <div class="node-info">
-              <span class="node-title">HALFWAY ⚡</span>
-              <span class="node-sub">Auth & Sessions</span>
-            </div>
-          </div>
-
-          <div class="milestone-node hover-scale" data-day="45">
-            <div class="node-circle"><span class="inner">45</span></div>
-            <div class="node-info">
-              <span class="node-title">SHIPPER 🚀</span>
-              <span class="node-sub">Microservice API</span>
-            </div>
-          </div>
-
-          <div class="milestone-node hover-scale" data-day="60">
-            <div class="node-circle gold"><span class="inner">60</span></div>
-            <div class="node-info">
-              <span class="node-title">BUILT DIFFERENT 🏆</span>
-              <span class="node-sub">Fullstack SaaS</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 06 — PROOF OF WORK -->
-    <section class="section proof-system-section" id="proof-system">
-      <div class="section-header text-center">
-        <span class="mono-label text-violet">NO MORE RESUME TALK</span>
-        <h2 class="section-title">DON'T SAY &ldquo;I CAN CODE.&rdquo; <span class="text-gradient-lime">SHOW IT.</span></h2>
-      </div>
-
-      <div class="proof-flow-diagram">
-        <div class="flow-node glass-card active">
-          <div class="node-icon"><i data-lucide="hammer"></i></div>
-          <div class="node-label">BUILD</div>
-        </div>
-        <div class="flow-connector"><span class="pulse-line"></span></div>
-
-        <div class="flow-node glass-card active">
-          <div class="node-icon"><i data-lucide="git-branch"></i></div>
-          <div class="node-label">GITHUB</div>
-        </div>
-        <div class="flow-connector"><span class="pulse-line"></span></div>
-
-        <div class="flow-node glass-card active">
-          <div class="node-icon"><i data-lucide="box"></i></div>
-          <div class="node-label">PROJECT</div>
-        </div>
-        <div class="flow-connector"><span class="pulse-line"></span></div>
-
-        <div class="flow-node glass-card active">
-          <div class="node-icon"><i data-lucide="share-2"></i></div>
-          <div class="node-label">LINKEDIN</div>
-        </div>
-        <div class="flow-connector"><span class="pulse-line"></span></div>
-
-        <div class="flow-node glass-card proof-final text-lime">
-          <div class="node-icon"><i data-lucide="shield-check"></i></div>
-          <div class="node-label">PROOF</div>
-        </div>
-      </div>
-
-      <div class="proof-cards-grid">
-        <div class="glass-card proof-card">
-          <div class="proof-card-header">
-            <i data-lucide="git-branch" class="text-lime"></i>
-            <h4>GitHub proves you built it.</h4>
-          </div>
-          <p>Commit histories don't lie. 60 consecutive green squares signal discipline, problem solving, and technical execution.</p>
-        </div>
-
-        <div class="glass-card proof-card">
-          <div class="proof-card-header">
-            <i data-lucide="share-2" class="text-violet"></i>
-            <h4>LinkedIn proves you can communicate it.</h4>
-          </div>
-          <p>Recruiters look for developers who articulate trade-offs, architecture, and takeaways clearly in public.</p>
-        </div>
-      </div>
-
-      <div class="final-proof-statement text-center">
-        <h3 class="title-huge text-gradient-lime">60 DAYS OF PROOF.</h3>
-      </div>
-    </section>
-
-    <!-- SECTION 07 — PROOF WALL -->
-    <section class="section proof-wall-section" id="proof-wall">
-      <div class="section-header text-center">
-        <span class="mono-label text-lime">PUBLIC PROOF ENGINE</span>
-        <h2 class="section-title">YOUR WORK SHOULD HAVE A HISTORY.</h2>
-        <p class="section-subtitle">Tap any square to inspect completed builder logs.</p>
-      </div>
-
-      <!-- 60 Modules Grid -->
-      <div id="proof-wall-grid" class="proof-wall-grid">
-        <!-- Javascript will inject 60 days here -->
-      </div>
-
-      <!-- Interactive Day Popover Modal -->
-      <div id="proof-day-popover" class="glass-card day-popover hidden">
-        <button id="close-popover" class="close-btn">&times;</button>
-        <div class="popover-header">
-          <span id="popover-day-title" class="mono-val text-lime">DAY 12</span>
-          <span class="popover-status-badge">&check; PROOF COMPLETE</span>
-        </div>
-        <h4 id="popover-project-name" class="popover-project-title">GitHub Profile Analyzer</h4>
-        <div class="popover-checklist">
-          <div class="check"><span class="text-lime">&check;</span> BUILD</div>
-          <div class="check"><span class="text-lime">&check;</span> COMMIT</div>
-          <div class="check"><span class="text-lime">&check;</span> SHARE</div>
-        </div>
-        <div class="popover-code-snippet">
-          <pre><code id="popover-code">// Day 12 snippet
-const res = await fetch('https://api.github.com/users/student');
-const profile = await res.json();
-console.log('Analyzer Ready:', profile.public_repos);</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 08 — MISSED DAY (PSYCHOLOGICAL SAFETY) -->
-    <section class="section missed-day-section">
-      <div class="missed-day-container text-center">
-        <span class="mono-label text-orange">PSYCHOLOGICAL SAFETY</span>
-        
-        <div class="missed-day-sequence">
-          <div class="day-chip done">DAY 17 &check;</div>
-          <div class="day-chip done">DAY 18 &check;</div>
-          <div class="day-chip done">DAY 19 &check;</div>
-          <div class="day-chip missed">DAY 20 &mdash; (PAUSE)</div>
-          <div class="day-connector-line"></div>
-          <div class="day-chip next text-lime">DAY 21 &rarr;</div>
-        </div>
-
-        <h2 class="section-title text-gradient-orange">A GAP ISN'T THE END.</h2>
-        <p class="missed-copy text-dim">
-          Exams happen. Sickness happens. Family events happen.<br>
-          <strong>Your previous 19 days of progress are still yours.</strong> You don't restart from Day 0. You simply pick back up on Day 21.
-        </p>
-
-        <button class="btn-secondary btn-open-modal">GET BACK IN &rarr;</button>
-      </div>
-    </section>
-
-    <!-- SECTION 09 — DEVELOPER DNA -->
-    <section class="section developer-dna-section" id="developer-dna">
-      <div class="dna-grid">
-        <div class="dna-info-col">
-          <span class="mono-label text-violet">SKILL VISUALIZER</span>
-          <h2 class="section-title">SEE WHAT YOU'RE BECOMING.</h2>
-          <p class="dna-desc">
-            As you complete projects, ABTalks dynamically aggregates your code signals into an illustrative developer profile.
+          <p class="hero-subtitle">
+            ABTalks turns your ambition into action with structured 60-day challenges designed to help you learn in-demand skills, build real projects, and create proof of what you can do.
           </p>
-          <span class="mono-micro text-dim">ILLUSTRATIVE DEVELOPER SIGNALS</span>
 
-          <div class="track-selector">
-            <button class="track-btn active" data-track="fullstack">FULLSTACK TRACK</button>
-            <button class="track-btn" data-track="systems">SYSTEMS & APIs</button>
+          <div class="hero-cta-group">
+            <a href="dashboard.html" class="btn-primary btn-hero">
+              <span>JOIN TODAY</span>
+              <span class="arrow">→</span>
+            </a>
           </div>
-        </div>
 
-        <div class="dna-bars-col">
-          <div class="glass-card dna-panel">
-            <div class="dna-bar-item">
-              <div class="bar-header">
-                <span>FRONTEND</span>
-                <span class="mono-val text-lime">80%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill bg-lime" style="width: 80%;"></div></div>
-            </div>
-
-            <div class="dna-bar-item">
-              <div class="bar-header">
-                <span>BACKEND</span>
-                <span class="mono-val text-violet">60%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill bg-violet" style="width: 60%;"></div></div>
-            </div>
-
-            <div class="dna-bar-item">
-              <div class="bar-header">
-                <span>APIs</span>
-                <span class="mono-val text-lime">90%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill bg-lime" style="width: 90%;"></div></div>
-            </div>
-
-            <div class="dna-bar-item">
-              <div class="bar-header">
-                <span>GIT & WORKFLOW</span>
-                <span class="mono-val text-orange">100%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill bg-orange" style="width: 100%;"></div></div>
-            </div>
-
-            <div class="dna-bar-item">
-              <div class="bar-header">
-                <span>COMMUNICATION</span>
-                <span class="mono-val text-violet">70%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill bg-violet" style="width: 70%;"></div></div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 10 — MEET YOUR DAY-60 SELF -->
-    <section class="section transformation-section" id="transformation">
-      <div class="section-header text-center">
-        <span class="mono-label text-lime">THE TRANSFORMATION</span>
-        <h2 class="section-title">MEET YOUR DAY-60 SELF.</h2>
-      </div>
-
-      <div class="transformation-cards">
-        <!-- DAY 01 CARD -->
-        <div class="glass-card transform-card day01-state">
-          <div class="state-header">
-            <span class="mono-val text-dim">DAY 01</span>
-            <span class="state-badge">BEFORE</span>
-          </div>
-          <h3 class="quote-title">&ldquo;I WANT TO GET BETTER.&rdquo;</h3>
-          <ul class="state-list">
-            <li><span class="list-dot text-dim">&bull;</span> GitHub: <strong>3 repositories</strong></li>
-            <li><span class="list-dot text-dim">&bull;</span> Projects: <strong>0</strong></li>
-            <li><span class="list-dot text-dim">&bull;</span> Public proof: <strong>0 posts</strong></li>
-          </ul>
+    <!-- 3. HOW IT WORKS SECTION (WITH CIRCULAR CAROUSEL & SPOTLIGHT CARDS) -->
+    <section class="section-spacing" id="how-it-works">
+      <div class="container">
+        
+        <div class="section-header reveal-on-scroll">
+          <span class="mono-label text-lime">// 01 PROTOCOL</span>
+          <h2 class="section-title">HOW IT WORKS</h2>
+          <p class="section-subtitle">A proven 3-step engine designed to transform curious learners into proof-backed developers.</p>
         </div>
 
-        <div class="transform-arrow desktop-only">&rarr;</div>
+        <!-- Circular Carousel Arc Container -->
+        <div class="carousel-wrapper reveal-on-scroll">
+          <div class="carousel-container">
 
-        <!-- DAY 60 CARD -->
-        <div class="glass-card transform-card day60-state highlight-lime">
-          <div class="state-header">
-            <span class="mono-val text-lime">DAY 60</span>
-            <span class="state-badge badge-lime">AFTER</span>
+            <!-- Card 01 -->
+            <div class="carousel-card glass-card spotlight-card active" data-index="0">
+              <div>
+                <div class="step-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/></svg>
+                </div>
+                <div class="card-num">01</div>
+                <h3>CHOOSE YOUR PATH</h3>
+              </div>
+              <p>Select a specialized skill track — AI Engineering, Fullstack Development, or Systems — and start your day 01 mission.</p>
+            </div>
+
+            <!-- Card 02 -->
+            <div class="carousel-card glass-card spotlight-card" data-index="1">
+              <div>
+                <div class="step-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <div class="card-num">02</div>
+                <h3>BUILD EVERY DAY</h3>
+              </div>
+              <p>Complete focused daily challenges and build real, production-ready micro-projects that test your real-world capabilities.</p>
+            </div>
+
+            <!-- Card 03 -->
+            <div class="carousel-card glass-card spotlight-card" data-index="2">
+              <div>
+                <div class="step-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <div class="card-num">03</div>
+                <h3>SHOW YOUR PROOF</h3>
+              </div>
+              <p>Turn your daily work into visible proof that recruiters, founders, and the global developer community can discover.</p>
+            </div>
+
+            <!-- Card 04 -->
+            <div class="carousel-card glass-card spotlight-card" data-index="3">
+              <div>
+                <div class="step-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+                </div>
+                <div class="card-num">04</div>
+                <h3>GET RECOGNIZED</h3>
+              </div>
+              <p>Climb community leaderboards, unlock verified skill badges, and get featured in our weekly builder spotlights.</p>
+            </div>
+
+            <!-- Card 05 -->
+            <div class="carousel-card glass-card spotlight-card" data-index="4">
+              <div>
+                <div class="step-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+                </div>
+                <div class="card-num">05</div>
+                <h3>LAND OPPORTUNITIES</h3>
+              </div>
+              <p>Get fast-tracked into technical interviews with high-growth startups and tech hiring partners looking for proof-backed talent.</p>
+            </div>
+
           </div>
-          <h3 class="quote-title text-gradient-lime">&ldquo;I HAVE PROOF.&rdquo;</h3>
+
+          <!-- Carousel Controls -->
+          <div class="carousel-controls">
+            <button class="carousel-nav-btn prev" aria-label="Previous Step">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+
+            <div class="carousel-dots"></div>
+
+            <button class="carousel-nav-btn next" aria-label="Next Step">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. ENROLLMENT / METRICS SECTION -->
+    <section class="section-spacing">
+      <div class="container">
+        
+        <div class="metrics-panel glass-card reveal-on-scroll">
           <div class="metrics-grid">
-            <div class="m-box"><span class="m-val mono-val text-lime">32</span> <span class="m-lbl">BUILDS</span></div>
-            <div class="m-box"><span class="m-val mono-val text-lime">47</span> <span class="m-lbl">COMMITS</span></div>
-            <div class="m-box"><span class="m-val mono-val text-violet">38</span> <span class="m-lbl">POSTS</span></div>
-            <div class="m-box"><span class="m-val mono-val text-orange">09</span> <span class="m-lbl">SKILLS</span></div>
-            <div class="m-box full-width"><span class="m-val mono-val text-lime">06</span> <span class="m-lbl">PORTFOLIO PIECES</span></div>
+            
+            <!-- Metric 1 -->
+            <div class="metric-block">
+              <div class="metric-icon-wrap">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="metric-info">
+                <span class="metric-number" data-target="10000">10,000+</span>
+                <span class="metric-label">Active Members</span>
+              </div>
+            </div>
+
+            <!-- Metric 2 -->
+            <div class="metric-block metric-orange">
+              <div class="metric-icon-wrap">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3a2 2 0 0 1-2-2V2"/><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z"/><path d="M3 7.6v12.4a2 2 0 0 0 2 2h12"/></svg>
+              </div>
+              <div class="metric-info">
+                <span class="metric-number" data-target="500">500+</span>
+                <span class="metric-label">Projects Shipped</span>
+              </div>
+            </div>
+
+            <!-- Metric 3 -->
+            <div class="metric-block metric-violet">
+              <div class="metric-icon-wrap">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+              </div>
+              <div class="metric-info">
+                <span class="metric-number" data-target="100">100+</span>
+                <span class="metric-label">Hiring Partners</span>
+              </div>
+            </div>
+
           </div>
-          <span class="mono-micro text-dim text-center mt-2 d-block">*Illustrative demonstration data</span>
         </div>
+
       </div>
     </section>
 
-    <!-- SECTION 11 — CAREER VALUE (60 STORIES) -->
-    <section class="section career-stories-section" id="stories">
-      <div class="section-header text-center">
-        <span class="mono-label text-violet">REAL RECRUITER VALUE</span>
-        <h2 class="section-title">60 DAYS BECOME <span class="text-gradient-lime">60 STORIES.</span></h2>
-      </div>
-
-      <div class="stories-grid">
-        <div class="glass-card story-card hover-lift">
-          <span class="story-prefix text-lime">&ldquo;I built...&rdquo;</span>
-          <p>a real-time WebSocket dashboard for monitoring API response latency.</p>
+    <!-- 5. CHALLENGES SECTION -->
+    <section class="section-spacing" id="challenges">
+      <div class="container">
+        
+        <div class="section-header reveal-on-scroll">
+          <span class="mono-label text-lime">// 02 CHALLENGES</span>
+          <h2 class="section-title">CHALLENGES</h2>
+          <p class="section-subtitle">REAL WORK. REAL SKILLS. REAL PROOF.</p>
         </div>
 
-        <div class="glass-card story-card hover-lift">
-          <span class="story-prefix text-violet">&ldquo;I struggled with...&rdquo;</span>
-          <p>database connection pool exhaustion on Day 24 and resolved it using Prisma timeouts.</p>
+        <div class="challenges-grid">
+          
+          <!-- Challenge 1 -->
+          <div class="challenge-card glass-card spotlight-card reveal-on-scroll">
+            <div>
+              <div class="challenge-header">
+                <span class="pill pill-lime">● LIVE BATCH</span>
+                <span class="mono-label text-dim">TRACK 01</span>
+              </div>
+              <h3>60-Day Coding Challenge</h3>
+              <p>One real task every day across AI, Data Science, or Software Engineering. Build a daily streak and publish your proof-of-work portfolio.</p>
+            </div>
+            <div>
+              <div class="challenge-tags">
+                <span class="tag">60 Days</span>
+                <span class="tag">Daily Tasks</span>
+                <span class="tag">Public Streak</span>
+                <span class="tag">Portfolio</span>
+              </div>
+              <a href="day12.html" class="btn-primary w-full">
+                <span>JOIN CHALLENGE</span>
+                <span class="arrow">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Challenge 2 -->
+          <div class="challenge-card glass-card spotlight-card spotlight-orange reveal-on-scroll">
+            <div>
+              <div class="challenge-header">
+                <span class="pill pill-orange">● UPCOMING</span>
+                <span class="mono-label text-dim">HACKATHON</span>
+              </div>
+              <h3>Vibe Code Hackathon</h3>
+              <p>Build something extraordinary using AI tools in 48 hours. Compete solo or form a team to win cash prizes and land recruiter reachouts.</p>
+            </div>
+            <div>
+              <div class="challenge-tags">
+                <span class="tag">48 Hours</span>
+                <span class="tag">AI Tools</span>
+                <span class="tag">Solo / Team</span>
+                <span class="tag">$5k Prizes</span>
+              </div>
+              <a href="dashboard.html" class="btn-secondary btn-orange-hover w-full">
+                <span>REGISTER NOW</span>
+                <span class="arrow">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Challenge 3 -->
+          <div class="challenge-card glass-card spotlight-card spotlight-violet reveal-on-scroll">
+            <div>
+              <div class="challenge-header">
+                <span class="pill pill-violet">● COHORT 04</span>
+                <span class="mono-label text-dim">AI DEEP DIVE</span>
+              </div>
+              <h3>31 Days AI Cohort</h3>
+              <p>Build and deploy a production-grade AI chatbot in 31 days. Master Retrieval-Augmented Generation (RAG), autonomous agents, and MCP.</p>
+            </div>
+            <div>
+              <div class="challenge-tags">
+                <span class="tag">31 Days</span>
+                <span class="tag">RAG Architecture</span>
+                <span class="tag">AI Agents</span>
+                <span class="tag">MCP Protocol</span>
+              </div>
+              <a href="dashboard.html" class="btn-secondary btn-violet-hover w-full">
+                <span>EXPLORE COHORT</span>
+                <span class="arrow">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Challenge 4 -->
+          <div class="challenge-card glass-card spotlight-card spotlight-violet reveal-on-scroll">
+            <div>
+              <div class="challenge-header">
+                <span class="pill pill-gradient">● FEATURED</span>
+                <span class="mono-label text-dim">PROMPT ENG</span>
+              </div>
+              <h3>Claude Challenge</h3>
+              <p>Master modern AI workflows through focused prompt-engineering, tool-use integration, and API orchestration challenges.</p>
+            </div>
+            <div>
+              <div class="challenge-tags">
+                <span class="tag">14 Days</span>
+                <span class="tag">Prompt Eng</span>
+                <span class="tag">Claude 3.5 API</span>
+                <span class="tag">Tool Use</span>
+              </div>
+              <a href="dashboard.html" class="btn-secondary btn-violet-hover w-full">
+                <span>START CHALLENGE</span>
+                <span class="arrow">→</span>
+              </a>
+            </div>
+          </div>
+
         </div>
 
-        <div class="glass-card story-card hover-lift">
-          <span class="story-prefix text-orange">&ldquo;I fixed...&rdquo;</span>
-          <p>a memory leak in an async background worker queue.</p>
-        </div>
-
-        <div class="glass-card story-card hover-lift">
-          <span class="story-prefix text-lime">&ldquo;I learned...&rdquo;</span>
-          <p>how to write clean, modular REST API routes with zero boilerplate.</p>
-        </div>
-
-        <div class="glass-card story-card hover-lift">
-          <span class="story-prefix text-violet">&ldquo;I shipped...&rdquo;</span>
-          <p>a live CLI tool with 400+ downloads on npm.</p>
-        </div>
-
-        <div class="glass-card story-card hover-lift">
-          <span class="story-prefix text-orange">&ldquo;I can explain...&rdquo;</span>
-          <p>JWT authentication and security trade-offs clearly in 60 seconds.</p>
-        </div>
-      </div>
-
-      <div class="interview-punchline text-center">
-        <h3 class="punch-quote text-gradient-lime">&ldquo;That's what you take into an interview.&rdquo;</h3>
       </div>
     </section>
 
-    <!-- FINAL CTA SECTION -->
-    <section class="section final-cta-section" id="final-cta">
-      <div class="final-cta-container glass-card text-center">
-        <div class="final-beam-line" id="beam-line"></div>
-
-        <span class="mono-label text-lime">01 / 60</span>
-
-        <h2 class="final-title">
-          YOUR FUTURE<br>
-          DOESN'T NEED<br>
-          60 DAYS TODAY.
-        </h2>
-
-        <h3 class="final-subtitle text-gradient-lime">
-          IT NEEDS DAY 01.
-        </h3>
-
-        <div class="final-action-wrap">
-          <button id="final-cta-btn" class="btn-primary btn-glow btn-open-modal">
-            <span>START BUILDING &rarr;</span>
-          </button>
-          <p class="final-subtext text-dim">One build. One proof. One day at a time.</p>
+    <!-- 6. JOIN COMMUNITY SECTION -->
+    <section class="section-spacing" id="community">
+      <div class="container">
+        
+        <div class="community-card glass-card reveal-on-scroll">
+          <div class="community-content">
+            <span class="mono-label text-lime" style="margin-bottom: 16px;">// JOIN THE MOVEMENT</span>
+            <h2 class="community-title">BUILD WITH PEOPLE WHO BUILD.</h2>
+            <p class="community-text">
+              ABTalks connects learners, builders, and opportunities. Join over 10,000+ ambitious college students and developers pushing code every day. Get code reviews, share daily build logs, and showcase your proof to top tech teams.
+            </p>
+            <a href="dashboard.html" class="btn-primary btn-hero">
+              <span>JOIN THE COMMUNITY</span>
+              <span class="arrow">→</span>
+            </a>
+          </div>
         </div>
+
+      </div>
+    </section>
+
+    <!-- 7. STORIES SECTION -->
+    <section class="section-spacing" id="stories">
+      <div class="container">
+        
+        <div class="section-header reveal-on-scroll">
+          <span class="mono-label text-lime">// 03 PROOF OF WORK</span>
+          <h2 class="section-title">STORIES</h2>
+          <p class="section-subtitle">SEE WHAT BUILDERS ARE BECOMING.</p>
+        </div>
+
+        <div class="stories-grid">
+          
+          <!-- Story 1 -->
+          <div class="story-card glass-card spotlight-card reveal-on-scroll">
+            <p class="story-quote">"Started with zero frontend projects. Completed 60 days of consistent building. Now shipping production interfaces for a Series-A fintech startup."</p>
+            <div>
+              <div class="story-author">
+                <div>
+                  <div class="author-name">Aarav Sharma</div>
+                  <div class="author-role">Fullstack Track • Delhi</div>
+                </div>
+              </div>
+              <div class="story-proof-badges">
+                <span class="badge-proof">DAY 60</span>
+                <span class="badge-proof">FULLSTACK</span>
+                <span class="badge-proof">PROJECT SHIPPED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Story 2 -->
+          <div class="story-card glass-card spotlight-card spotlight-violet reveal-on-scroll">
+            <p class="story-quote">"Built my first RAG agent during the 31-Day AI Cohort. The public proof of work got me hired as an AI Engineer before graduation."</p>
+            <div>
+              <div class="story-author">
+                <div>
+                  <div class="author-name">Priya Patel</div>
+                  <div class="author-role">AI Cohort • Bengaluru</div>
+                </div>
+              </div>
+              <div class="story-proof-badges">
+                <span class="badge-proof">DAY 31</span>
+                <span class="badge-proof">AI & RAG</span>
+                <span class="badge-proof">HIRED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Story 3 -->
+          <div class="story-card glass-card spotlight-card spotlight-orange reveal-on-scroll">
+            <p class="story-quote">"Participated in the Vibe Code Hackathon. Our team's autonomous agent tool won 1st place and $5,000 in prizes!"</p>
+            <div>
+              <div class="story-author">
+                <div>
+                  <div class="author-name">Rohan Verma</div>
+                  <div class="author-role">Hackathon Winner • Mumbai</div>
+                </div>
+              </div>
+              <div class="story-proof-badges">
+                <span class="badge-proof">48 HOURS</span>
+                <span class="badge-proof">HACKATHON</span>
+                <span class="badge-proof">1ST PLACE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Story 4 -->
+          <div class="story-card glass-card spotlight-card reveal-on-scroll">
+            <p class="story-quote">"Maintained a 60-day streak while managing college exams. The public portfolio got me 3 recruiter reachouts without applying anywhere."</p>
+            <div>
+              <div class="story-author">
+                <div>
+                  <div class="author-name">Ananya Gupta</div>
+                  <div class="author-role">Software Eng Track • Pune</div>
+                </div>
+              </div>
+              <div class="story-proof-badges">
+                <span class="badge-proof">DAY 60</span>
+                <span class="badge-proof">SOFTWARE ENG</span>
+                <span class="badge-proof">INTERNSHIP</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
       </div>
     </section>
 
   </main>
 
-  <!-- Persistent Mobile Bottom HUD Bar -->
-  <div class="mobile-bottom-hud mobile-only">
-    <div class="hud-left">
-      <span class="hud-day-text mono-val text-lime">DAY 01 / 60</span>
-      <span class="hud-streak-text text-orange">&bull; 🔥 1 Day</span>
-    </div>
-    <button class="btn-primary-sm btn-open-modal">START DAY 01 &rarr;</button>
-  </div>
-
-  <!-- INTERACTIVE DAY 01 MISSION CONTROL MODAL -->
-  <div id="mission-modal" class="modal-overlay hidden" aria-hidden="true">
-    <div class="modal-glass-container">
-      <button id="close-modal" class="modal-close">&times;</button>
+  <!-- 8. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
       
-      <div class="modal-header">
-        <span class="mono-label text-lime">DAY 01 MISSION CONTROL</span>
-        <h3 class="modal-title">GitHub Profile Analyzer</h3>
-        <p class="modal-sub text-dim">Beginner friendly &bull; ~35-45 mins</p>
-      </div>
-
-      <div class="modal-body">
-        <div class="mission-step-box">
-          <span class="step-lbl mono-micro text-lime">STEP 1: THE TASK</span>
-          <p class="step-desc">Write a mini JavaScript function to fetch any public GitHub profile and return their repository count and top language.</p>
+      <div class="footer-content">
+        
+        <!-- Footer Brand -->
+        <div class="footer-brand-wrap">
+          <a href="index.html" class="nav-brand" aria-label="ABTalks Home">
+            <span class="brand-node"></span>
+            <span class="brand-name">ABTALKS</span>
+          </a>
+          <p class="footer-copy">Turn 60 days of learning into visible proof of work.</p>
         </div>
 
-        <!-- Interactive Playground Sandbox -->
-        <div class="code-sandbox-box">
-          <div class="sandbox-header">
-            <span>day01_analyzer.js</span>
-            <span class="text-lime mono-micro">LIVE PLAYGROUND</span>
-          </div>
-          <div class="sandbox-code">
-            <textarea id="sandbox-input" class="code-textarea" rows="4" spellcheck="false">async function analyzeUser(username) {
-  const res = await fetch(`https://api.github.com/users/${username}`);
-  const data = await res.json();
-  return `${data.name || username} has ${data.public_repos} repos! 🚀`;
-}</textarea>
-          </div>
-          <div class="sandbox-actions">
-            <button id="btn-run-code" class="btn-glass-sm">Run Demo Output</button>
-          </div>
-          <div id="sandbox-output" class="sandbox-output-log text-lime mono-micro">
-            Click "Run Demo Output" to test your Day 01 logic...
+        <!-- Rearranged Social Icons Container with Gloomy Hover Effects -->
+        <div class="social-links-wrapper">
+          <div class="social-links">
+            <!-- Instagram -->
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon-btn gloomy-hover-lime" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-icon-btn gloomy-hover-violet" aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <!-- YouTube -->
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-icon-btn gloomy-hover-orange" aria-label="YouTube">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.56 49.56 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3v6z"/></svg>
+            </a>
+            <!-- X (Twitter) -->
+            <a href="https://x.com" target="_blank" rel="noopener" class="social-icon-btn gloomy-hover-lime" aria-label="X (Twitter)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <!-- Discord -->
+            <a href="https://discord.com" target="_blank" rel="noopener" class="social-icon-btn gloomy-hover-violet" aria-label="Discord">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6h0a14.21 14.21 0 0 0-4-1.2 1 1 0 0 0-.5.2c-.3.4-.6.9-.8 1.3A15 15 0 0 0 11.3 6a15.82 15.82 0 0 0-.8-.3A1 1 0 0 0 10 5.5a14.21 14.21 0 0 0-4 1.2s-3 6.3-1.5 12.5a1 1 0 0 0 .6.7A14.2 14.2 0 0 0 9 21a1 1 0 0 0 .7-.3c.4-.5.8-1 1.1-1.6a10.6 10.6 0 0 1-2.4-1.2 1 1 0 0 1 .3-1.4c.2-.1.4-.1.6 0a11.1 11.1 0 0 0 6.4 0 1 1 0 0 1 .9 1.4A10.6 10.6 0 0 1 14.2 19.1c.3.6.7 1.1 1.1 1.6a1 1 0 0 0 .7.3A14.2 14.2 0 0 0 20 19.9a1 1 0 0 0 .6-.7C22.2 12.3 19.2 6 19.2 6z"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg>
+            </a>
           </div>
         </div>
 
-        <div class="mission-checklist">
-          <div class="chk-row"><input type="checkbox" id="chk1" checked> <label for="chk1">Code function (~25 mins)</label></div>
-          <div class="chk-row"><input type="checkbox" id="chk2" checked> <label for="chk2">Push git commit (~5 mins)</label></div>
-          <div class="chk-row"><input type="checkbox" id="chk3" checked> <label for="chk3">Post proof on LinkedIn (~5 mins)</label></div>
-        </div>
       </div>
 
-      <div class="modal-footer">
-        <button id="btn-complete-day01" class="btn-primary w-full btn-glow">SIMULATE COMMIT &amp; UNLOCK DAY 01 &rarr;</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- INTERACTIVE SIGN IN MODAL -->
-  <div id="signin-modal" class="modal-overlay hidden" aria-hidden="true">
-    <div class="modal-glass-container text-center">
-      <button id="close-signin-modal" class="modal-close">&times;</button>
-      
-      <div class="modal-header">
-        <span class="mono-label text-lime">WELCOME BACK BUILDER</span>
-        <h3 class="modal-title">Sign In to ABTalks</h3>
-        <p class="modal-sub text-dim">Continue your 60-day proof of work journey</p>
+      <div class="footer-bottom">
+        <p>© 2026 ABTalks. All rights reserved.</p>
       </div>
 
-      <div class="modal-body" style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
-        <button class="btn-secondary w-full" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px;">
-          <i data-lucide="git-branch" class="text-lime"></i> Continue with GitHub
-        </button>
-        <button class="btn-secondary w-full" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px;">
-          <i data-lucide="share-2" class="text-violet"></i> Continue with LinkedIn
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <footer class="footer text-center">
-    <div class="footer-container">
-      <p class="footer-brand text-gradient-lime">ABTALKS &bull; 60-DAY BUILDER PROTOCOL</p>
-      <p class="footer-copy text-dim">Designed for Indian college students. Turn daily effort into undeniable proof of work.</p>
     </div>
   </footer>
 
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="src/main.js"></script>
 </body>
 </html>

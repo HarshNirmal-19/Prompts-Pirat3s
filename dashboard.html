@@ -2,343 +2,456 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>ABTalks — Mission Control Dashboard</title>
-  <meta name="description" content="Your personal developer mission control. Day 12 of 60.">
-  <meta name="theme-color" content="#07090D">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABTalks — Student Command Center Dashboard</title>
+  <meta name="description" content="Your personal 60-day developer command center. Track daily missions, skill progress, proof inventory, and community standing.">
+  <meta name="theme-color" content="#09090B">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/src/dashboard.css">
+  <link rel="stylesheet" href="src/dashboard.css">
 </head>
 <body>
 
-  <!-- SVG Grunge filter for logo -->
-  <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
+  <!-- SVG Grunge Distortion Filter for Handwritten Logo Character -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
     <defs>
       <filter id="grunge-distort">
-        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
 
-  <!-- Ambient Background Layers -->
-  <div class="db-grid-bg" aria-hidden="true"></div>
-  <div class="db-glow db-glow-tl" aria-hidden="true"></div>
-  <div class="db-glow db-glow-br" aria-hidden="true"></div>
-  <canvas id="db-particle-canvas" aria-hidden="true"></canvas>
+  <!-- Ambient Grid & Glow Background -->
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow glow-top-left" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom-right" aria-hidden="true"></div>
 
-  <!-- ───────────────────────────────────────────
-       HEADER
-  ─────────────────────────────────────────── -->
+  <!-- DASHBOARD HEADER -->
   <header class="db-header">
-    <div class="db-header-inner">
-      <div class="db-logo-wrap">
-        <span class="db-logo-node"></span>
-        <a href="index.html" class="db-logo-text">ABTALKS</a>
-      </div>
-      <button class="db-avatar" id="db-avatar-btn" aria-label="Student profile">
-        <span>AL</span>
-      </button>
-    </div>
+    <div class="container db-header-container">
+      <div class="db-header-top">
+        <!-- Brand Logo -->
+        <a href="index.html" class="nav-brand" aria-label="ABTalks Home">
+          <span class="brand-node"></span>
+          <span class="brand-name">ABTALKS</span>
+        </a>
 
-    <div class="db-greeting">
-      <h1 class="db-greeting-name">GOOD EVENING, ALOK</h1>
-      <p class="db-greeting-sub">Ready for today's build?</p>
+        <!-- Student Avatar & Profile -->
+        <div class="db-user-profile">
+          <div class="db-status-pulse">
+            <span class="pulse-dot"></span>
+            <span class="pulse-label mono-micro text-lime">LIVE STREAK</span>
+          </div>
+          <button class="db-avatar-btn" id="db-avatar-btn" aria-label="Student Profile Menu">
+            <span>AL</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Welcome Student Greeting -->
+      <div class="db-greeting">
+        <h1 class="db-greeting-name">GOOD AFTERNOON, ALOK</h1>
+        <p class="db-greeting-sub">Ready for today's build?</p>
+      </div>
     </div>
   </header>
 
-  <!-- ───────────────────────────────────────────
-       MAIN SCROLL CONTENT
-  ─────────────────────────────────────────── -->
-  <main class="db-main" id="db-main">
+  <!-- MAIN DASHBOARD CONTENT GRID -->
+  <main class="db-main-wrapper">
+    <div class="container">
 
-    <!-- ① HERO PROGRESS CARD -->
-    <section class="db-section reveal">
-      <div class="db-glass-card db-progress-card" id="progress-card">
+      <!-- TOP PROGRESS / CHALLENGE STATUS (HERO BANNER) -->
+      <section class="db-section">
+        <div class="glass-card db-progress-card spotlight-card" id="progress-card">
+          <div class="db-card-header">
+            <span class="mono-label text-lime">// CHALLENGE STATUS</span>
+            <span class="mono-micro text-dim">60-DAY COHORT</span>
+          </div>
 
-        <div class="db-card-label">CHALLENGE STATUS</div>
+          <div class="db-progress-hero-row">
+            <div class="db-progress-count-wrap">
+              <span class="db-big-num mono-val" id="day-counter">12</span>
+              <span class="db-big-slash text-dim">/</span>
+              <span class="db-big-denom mono-val" id="total-days-counter">60</span>
+            </div>
 
-        <div class="db-progress-count-row">
-          <span class="db-big-num" id="day-counter">12</span>
-          <span class="db-big-slash">/</span>
-          <span class="db-big-denom">60</span>
-        </div>
+            <div class="db-progress-metrics">
+              <span class="db-pct-value mono-val text-gradient-lime" id="progress-pct-label">20% JOURNEY COMPLETE</span>
+              <p class="db-momentum-note">"Momentum can pause. Progress doesn't disappear."</p>
+            </div>
+          </div>
 
-        <div class="db-progress-bar-wrap">
+          <!-- Progress Bar Track -->
           <div class="db-progress-bar-track">
-            <div class="db-progress-bar-fill" id="progress-fill" style="width:0%"></div>
+            <div class="db-progress-bar-fill" id="progress-fill" style="width: 20%;"></div>
           </div>
-          <span class="db-progress-pct-label" id="progress-pct-label">0% JOURNEY COMPLETE</span>
-        </div>
 
-        <div class="db-progress-signals">
-          <div class="db-signal-chip signal-orange">
-            <span class="signal-icon">🔥</span>
-            <span class="signal-val mono-val" id="streak-counter">0</span>
-            <span class="signal-txt">DAY MOMENTUM</span>
-          </div>
-          <div class="db-signal-chip signal-violet">
-            <span class="signal-icon">⚡</span>
-            <span class="signal-txt">NEXT MILESTONE — DAY 15</span>
-          </div>
-        </div>
-
-        <p class="db-momentum-note">Momentum can pause. Progress doesn't disappear.</p>
-      </div>
-    </section>
-
-    <!-- ② TODAY'S MISSION (PRIMARY ACTION) -->
-    <section class="db-section reveal">
-      <div class="db-section-label">TODAY'S MISSION</div>
-
-      <div class="db-glass-card db-mission-card db-glow-border hover-lift" id="mission-card">
-        <div class="db-mission-header">
-          <span class="mono-micro text-lime">MISSION_012</span>
-          <span class="db-status-badge badge-active">ACTIVE</span>
-        </div>
-
-        <h2 class="db-mission-title">GitHub Profile Analyzer</h2>
-
-        <p class="db-mission-desc">
-          Build a tool that analyzes a GitHub profile and surfaces useful developer insights — repos, top languages, commit activity.
-        </p>
-
-        <div class="db-mission-meta">
-          <span class="db-meta-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 45 MIN</span>
-          <span class="db-meta-pill">INTERMEDIATE</span>
-          <span class="db-meta-pill text-lime">BUILD + PROVE</span>
-        </div>
-
-        <a href="day12.html" class="db-cta-primary" id="start-mission-btn">
-          <span>START MISSION</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-    </section>
-
-    <!-- ③ MINIMUM MODE -->
-    <section class="db-section reveal">
-      <div class="db-section-label text-orange">LOW ENERGY?</div>
-
-      <div class="db-glass-card db-minimum-card db-warm-glow">
-        <h3 class="db-minimum-title">MINIMUM MODE</h3>
-        <p class="db-minimum-sub">You don't need a perfect day. Just keep the chain moving.</p>
-
-        <div class="db-minimum-steps">
-          <div class="min-step">
-            <span class="min-step-time text-lime">10 min</span>
-            <div class="min-step-bar"></div>
-            <span class="min-step-label">Understand</span>
-          </div>
-          <div class="min-step">
-            <span class="min-step-time text-violet">15 min</span>
-            <div class="min-step-bar"></div>
-            <span class="min-step-label">Build</span>
-          </div>
-          <div class="min-step">
-            <span class="min-step-time text-orange">5 min</span>
-            <div class="min-step-bar"></div>
-            <span class="min-step-label">Prove</span>
-          </div>
-        </div>
-
-        <div class="db-minimum-total">
-          <span class="mono-micro text-dim">TOTAL TIME</span>
-          <span class="mono-val text-lime">≈ 30 MINUTES</span>
-        </div>
-
-        <button class="db-cta-secondary">DO THE MINIMUM →</button>
-
-        <p class="db-minimum-note">"Consistency doesn't mean perfect days. It means continuing."</p>
-      </div>
-    </section>
-
-    <!-- ④ 60-DAY JOURNEY CONSTELLATION -->
-    <section class="db-section reveal" id="journey-section">
-      <div class="db-section-label">60-DAY JOURNEY</div>
-      <canvas id="journey-canvas" class="db-journey-canvas" aria-label="60-day constellation journey map"></canvas>
-
-      <div class="db-journey-milestone-info glass-card-inline" id="milestone-info">
-        <span class="mono-micro text-lime">MILESTONE</span>
-        <h4 id="milestone-title">DAY 15 — BUILDER</h4>
-        <p id="milestone-desc" class="text-dim">You are 3 days away from Builder status.</p>
-      </div>
-    </section>
-
-    <!-- ⑤ NEXT MILESTONE -->
-    <section class="db-section reveal">
-      <div class="db-section-label">NEXT UNLOCK</div>
-
-      <div class="db-glass-card db-milestone-card">
-        <div class="db-milestone-header">
-          <div class="db-milestone-day-badge">DAY 15</div>
-          <span class="db-status-badge badge-pending">3 DAYS TO GO</span>
-        </div>
-
-        <h3 class="db-milestone-name">BUILDER STATUS</h3>
-
-        <div class="db-milestone-progress-wrap">
-          <div class="db-milestone-bar-track">
-            <div class="db-milestone-bar-fill" id="milestone-fill" style="width:0%"></div>
-          </div>
-          <span class="mono-micro text-dim">DAY 12 OF 15</span>
-        </div>
-
-        <p class="db-milestone-note">You're closer than you think.</p>
-      </div>
-    </section>
-
-    <!-- ⑥ PROOF INVENTORY -->
-    <section class="db-section reveal" id="proof-section">
-      <div class="db-section-label">YOUR PROOF INVENTORY</div>
-      <p class="db-section-sub text-dim">Your effort is becoming evidence.</p>
-
-      <div class="db-proof-grid">
-        <div class="db-glass-card db-proof-metric">
-          <span class="db-proof-val mono-val text-lime" data-target="12" id="proof-builds">0</span>
-          <span class="db-proof-lbl">BUILDS</span>
-          <span class="db-proof-context text-dim">GitHub repos</span>
-        </div>
-        <div class="db-glass-card db-proof-metric">
-          <span class="db-proof-val mono-val text-violet" data-target="11" id="proof-commits">0</span>
-          <span class="db-proof-lbl">COMMITS</span>
-          <span class="db-proof-context text-dim">Code shipped</span>
-        </div>
-        <div class="db-glass-card db-proof-metric">
-          <span class="db-proof-val mono-val text-orange" data-target="10" id="proof-posts">0</span>
-          <span class="db-proof-lbl">POSTS</span>
-          <span class="db-proof-context text-dim">LinkedIn proof</span>
-        </div>
-        <div class="db-glass-card db-proof-metric">
-          <span class="db-proof-val mono-val text-lime" data-target="7" id="proof-projects">0</span>
-          <span class="db-proof-lbl">PROJECTS</span>
-          <span class="db-proof-context text-dim">Portfolio pieces</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ⑦ RECENT BUILDS -->
-    <section class="db-section reveal">
-      <div class="db-section-row">
-        <div class="db-section-label">RECENT BUILDS</div>
-        <a href="#" class="db-view-all">VIEW ALL →</a>
-      </div>
-
-      <div class="db-builds-scroll" id="builds-scroll">
-        <div class="db-glass-card db-build-card">
-          <div class="db-build-day mono-micro text-lime">DAY 11</div>
-          <h4 class="db-build-name">Weather Dashboard</h4>
-          <div class="db-build-proof-row">
-            <span class="db-proof-pill proof-green">GitHub ✓</span>
-            <span class="db-proof-pill proof-violet">LinkedIn ✓</span>
-          </div>
-          <span class="db-build-tag">React · API</span>
-        </div>
-
-        <div class="db-glass-card db-build-card">
-          <div class="db-build-day mono-micro text-lime">DAY 10</div>
-          <h4 class="db-build-name">Expense Tracker</h4>
-          <div class="db-build-proof-row">
-            <span class="db-proof-pill proof-green">GitHub ✓</span>
-            <span class="db-proof-pill proof-violet">LinkedIn ✓</span>
-          </div>
-          <span class="db-build-tag">Vanilla JS · LocalStorage</span>
-        </div>
-
-        <div class="db-glass-card db-build-card">
-          <div class="db-build-day mono-micro text-lime">DAY 09</div>
-          <h4 class="db-build-name">API Explorer</h4>
-          <div class="db-build-proof-row">
-            <span class="db-proof-pill proof-green">GitHub ✓</span>
-            <span class="db-proof-pill proof-violet">LinkedIn ✓</span>
-          </div>
-          <span class="db-build-tag">Fetch · REST</span>
-        </div>
-
-        <div class="db-glass-card db-build-card">
-          <div class="db-build-day mono-micro text-lime">DAY 08</div>
-          <h4 class="db-build-name">Markdown Editor</h4>
-          <div class="db-build-proof-row">
-            <span class="db-proof-pill proof-green">GitHub ✓</span>
-            <span class="db-proof-pill proof-violet">LinkedIn ✓</span>
-          </div>
-          <span class="db-build-tag">Marked.js · CSS</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ⑧ STUDENT STANDING -->
-    <section class="db-section reveal" id="standing-section">
-      <div class="db-section-label">YOUR STANDING</div>
-      <p class="db-section-sub text-dim">Reflects consistency, not competition.</p>
-
-      <div class="db-glass-card db-standing-card">
-        <div class="db-standing-top">
-          <div class="db-standing-rank">
-            <span class="db-rank-num mono-val text-lime">#184</span>
-            <span class="db-rank-total text-dim">/ 2,431 builders</span>
-          </div>
-          <div class="db-standing-delta text-lime">↑ 23 places this week</div>
-        </div>
-
-        <div class="db-standing-bars">
-          <div class="db-standing-bar-item">
-            <div class="db-sb-header">
-              <span>Consistency</span>
-              <span class="mono-val text-lime">91</span>
+          <!-- Status Chips -->
+          <div class="db-progress-signals">
+            <div class="db-signal-chip signal-orange">
+              <span class="signal-icon">🔥</span>
+              <span class="signal-val mono-val" id="streak-counter">11</span>
+              <span class="signal-txt">DAY MOMENTUM</span>
             </div>
-            <div class="db-sb-track"><div class="db-sb-fill bg-lime" style="width:0%" data-target="91"></div></div>
-          </div>
-          <div class="db-standing-bar-item">
-            <div class="db-sb-header">
-              <span>Builds</span>
-              <span class="mono-val text-violet">80</span>
+            <div class="db-signal-chip signal-violet">
+              <span class="signal-icon">⚡</span>
+              <span class="signal-txt" id="milestone-chip-txt">NEXT MILESTONE — DAY 15</span>
             </div>
-            <div class="db-sb-track"><div class="db-sb-fill bg-violet" style="width:0%" data-target="80"></div></div>
-          </div>
-          <div class="db-standing-bar-item">
-            <div class="db-sb-header">
-              <span>Proof</span>
-              <span class="mono-val text-lime">88</span>
-            </div>
-            <div class="db-sb-track"><div class="db-sb-fill bg-lime" style="width:0%" data-target="88"></div></div>
           </div>
         </div>
+      </section>
 
-        <p class="db-standing-note mono-micro text-dim">Standing reflects consistency, not competition.</p>
+      <!-- TWO-COLUMN DASHBOARD GRID (DESKTOP) / STACKED (MOBILE) -->
+      <div class="db-dashboard-grid">
+
+        <!-- LEFT COLUMN: MAIN FOCUS & MISSIONS -->
+        <div class="db-grid-main">
+
+          <!-- TODAY'S MISSION -->
+          <section class="db-section">
+            <div class="db-section-label text-lime">// TODAY'S MISSION</div>
+
+            <div class="glass-card db-mission-card spotlight-card" id="mission-card">
+              <div class="db-mission-header">
+                <span class="mono-micro text-lime">MISSION #012</span>
+                <span class="pill pill-lime">● ACTIVE</span>
+              </div>
+
+              <h2 class="db-mission-title">GitHub Profile Analyzer</h2>
+
+              <p class="db-mission-desc">
+                Build a tool that analyzes a GitHub profile and surfaces useful developer insights — repos, top languages, commit activity, developer insights, etc.
+              </p>
+
+              <div class="db-mission-meta">
+                <span class="tag">⏱️ 45 MIN</span>
+                <span class="tag">INTERMEDIATE</span>
+                <span class="tag text-lime">BUILD + PROVE</span>
+              </div>
+
+              <a href="day12.html" class="btn-primary btn-hero w-full" id="start-mission-btn">
+                <span>START MISSION</span>
+                <span class="arrow">→</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- STUDENT SKILL JOURNEY RADAR (NEW NATIVE SVG FEATURE) -->
+          <section class="db-section">
+            <div class="db-section-label text-lime">// STUDENT SKILL JOURNEY</div>
+
+            <div class="glass-card db-radar-card spotlight-card spotlight-violet">
+              <div class="db-radar-header">
+                <div>
+                  <h3 class="db-card-title">SKILL PROGRESSION RADAR</h3>
+                  <span class="mono-micro text-dim">DAY <span id="radar-day-lbl">34</span> / 60</span>
+                </div>
+                <div class="db-radar-overall-chip">
+                  <span class="mono-val text-lime" id="radar-overall-pct">72%</span>
+                  <span class="mono-micro text-dim">OVERALL</span>
+                </div>
+              </div>
+
+              <!-- Native SVG Radar Chart Container -->
+              <div id="skill-radar-container" class="db-radar-container"></div>
+
+              <!-- Computed Skill Insights -->
+              <div class="db-radar-insights">
+                <div class="db-insight-box box-lime">
+                  <span class="mono-micro text-dim">STRONGEST SKILL</span>
+                  <span class="db-insight-val mono-val text-lime" id="radar-strongest-txt">Aptitude · 81%</span>
+                </div>
+                <div class="db-insight-box box-violet">
+                  <span class="mono-micro text-dim">FOCUS AREA</span>
+                  <span class="db-insight-val mono-val text-violet" id="radar-focus-txt">Core CS · 48%</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 60-DAY JOURNEY CONSTELLATION & MILESTONE -->
+          <section class="db-section" id="journey-section">
+            <div class="db-section-label text-lime">// 60-DAY JOURNEY & MILESTONES</div>
+
+            <div class="glass-card db-journey-card spotlight-card">
+              <div class="db-journey-canvas-wrap">
+                <canvas id="journey-canvas" class="db-journey-canvas" aria-label="60-day constellation journey map"></canvas>
+              </div>
+
+              <!-- Journey Node Key -->
+              <div class="db-journey-stages">
+                <span class="stage-tag active">START</span>
+                <span class="stage-tag active">MOMENTUM</span>
+                <span class="stage-tag current">BUILDER</span>
+                <span class="stage-tag">HALFWAY</span>
+                <span class="stage-tag">SKIPPER</span>
+                <span class="stage-tag">COMPLETE</span>
+              </div>
+
+              <!-- Milestone Card -->
+              <div class="db-milestone-box glass-card-inline">
+                <div class="milestone-badge">🎯 MILESTONE</div>
+                <div>
+                  <h4 id="milestone-title" class="milestone-heading">DAY 15 — BUILDER</h4>
+                  <p id="milestone-desc" class="milestone-sub text-dim">You are 3 days away from builder status.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- RECENT BUILDS -->
+          <section class="db-section">
+            <div class="db-section-row">
+              <div class="db-section-label text-lime">// RECENT BUILDS</div>
+              <a href="day12.html" class="db-view-all text-lime">VIEW ALL →</a>
+            </div>
+
+            <div class="db-builds-grid" id="builds-scroll">
+              
+              <!-- Build 1 (Today) -->
+              <a href="day12.html" class="db-build-card glass-card spotlight-card">
+                <div class="db-build-header">
+                  <span class="mono-micro text-lime">DAY 12 (TODAY)</span>
+                  <span class="pill pill-lime">LATEST</span>
+                </div>
+                <h4 class="db-build-name">Profile Analyzer</h4>
+                <div class="db-build-proof-row">
+                  <span class="badge-proof">GitHub ✓</span>
+                  <span class="badge-proof">LinkedIn ✓</span>
+                </div>
+                <span class="tag">API · Glassmorphic</span>
+              </a>
+
+              <!-- Build 2 -->
+              <div class="db-build-card glass-card spotlight-card">
+                <div class="db-build-header">
+                  <span class="mono-micro text-dim">DAY 11</span>
+                </div>
+                <h4 class="db-build-name">Weather Dashboard</h4>
+                <div class="db-build-proof-row">
+                  <span class="badge-proof">GitHub ✓</span>
+                  <span class="badge-proof">LinkedIn ✓</span>
+                </div>
+                <span class="tag">Fetch API · Async</span>
+              </div>
+
+              <!-- Build 3 -->
+              <div class="db-build-card glass-card spotlight-card">
+                <div class="db-build-header">
+                  <span class="mono-micro text-dim">DAY 10</span>
+                </div>
+                <h4 class="db-build-name">Expense Tracker</h4>
+                <div class="db-build-proof-row">
+                  <span class="badge-proof">GitHub ✓</span>
+                </div>
+                <span class="tag">Vanilla JS · Storage</span>
+              </div>
+
+              <!-- Build 4 -->
+              <div class="db-build-card glass-card spotlight-card">
+                <div class="db-build-header">
+                  <span class="mono-micro text-dim">DAY 09</span>
+                </div>
+                <h4 class="db-build-name">API Explorer</h4>
+                <div class="db-build-proof-row">
+                  <span class="badge-proof">GitHub ✓</span>
+                  <span class="badge-proof">LinkedIn ✓</span>
+                </div>
+                <span class="tag">Fetch · REST</span>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN: MINIMUM MODE, STANDING & PROOF INVENTORY -->
+        <div class="db-grid-sidebar">
+
+          <!-- MINIMUM MODE / LOW ENERGY -->
+          <section class="db-section">
+            <div class="db-section-label text-orange">// MINIMUM MODE</div>
+
+            <div class="glass-card db-minimum-card spotlight-card spotlight-orange">
+              <h3 class="db-minimum-title">LOW ENERGY?</h3>
+              <p class="db-minimum-sub">You don't need a perfect day. Just keep the chain moving.</p>
+
+              <div class="db-minimum-steps">
+                <div class="min-step">
+                  <span class="min-step-time text-lime mono-val">10 min</span>
+                  <span class="min-step-label">Understand</span>
+                </div>
+                <div class="min-step">
+                  <span class="min-step-time text-violet mono-val">15 min</span>
+                  <span class="min-step-label">Build</span>
+                </div>
+                <div class="min-step">
+                  <span class="min-step-time text-orange mono-val">5 min</span>
+                  <span class="min-step-label">Prove</span>
+                </div>
+              </div>
+
+              <div class="db-minimum-total">
+                <span class="mono-micro text-dim">TOTAL TIME =</span>
+                <span class="mono-val text-lime">30 MINUTES</span>
+              </div>
+
+              <a href="day12.html" class="btn-secondary btn-orange-hover w-full text-center">
+                <span>DO THE MINIMUM →</span>
+              </a>
+
+              <p class="db-minimum-note text-dim">"Consistency doesn't mean perfect days. It means continuing."</p>
+            </div>
+          </section>
+
+          <!-- PROOF INVENTORY -->
+          <section class="db-section" id="proof-section">
+            <div class="db-section-label text-lime">// PROOF INVENTORY</div>
+            <p class="db-section-sub text-dim">Your effort is becoming evidence.</p>
+
+            <div class="db-proof-grid">
+              <div class="glass-card db-proof-metric spotlight-card">
+                <span class="db-proof-val mono-val text-lime" id="proof-builds">12</span>
+                <span class="db-proof-lbl">GitHub Repos</span>
+              </div>
+              <div class="glass-card db-proof-metric spotlight-card spotlight-violet">
+                <span class="db-proof-val mono-val text-violet" id="proof-commits">11</span>
+                <span class="db-proof-lbl">Code Shipped</span>
+              </div>
+              <div class="glass-card db-proof-metric spotlight-card spotlight-orange">
+                <span class="db-proof-val mono-val text-orange" id="proof-posts">10</span>
+                <span class="db-proof-lbl">LinkedIn Proof</span>
+              </div>
+              <div class="glass-card db-proof-metric spotlight-card">
+                <span class="db-proof-val mono-val text-lime" id="proof-projects">7</span>
+                <span class="db-proof-lbl">Portfolio Pieces</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- STUDENT STANDING -->
+          <section class="db-section" id="standing-section">
+            <div class="db-section-label text-lime">// YOUR STANDING</div>
+
+            <div class="glass-card db-standing-card spotlight-card">
+              <div class="db-standing-top">
+                <div class="db-standing-rank">
+                  <span class="db-rank-num mono-val text-lime" id="standing-rank-num">#184</span>
+                  <span class="db-rank-total text-dim">/ 4,231 builders</span>
+                </div>
+                <div class="db-standing-delta text-lime">↑ 23 places this week</div>
+              </div>
+
+              <!-- Consistency Bars -->
+              <div class="db-standing-bars">
+                <div class="db-standing-bar-item">
+                  <div class="db-sb-header">
+                    <span>Consistency</span>
+                    <span class="mono-val text-lime">91%</span>
+                  </div>
+                  <div class="db-sb-track"><div class="db-sb-fill bg-lime" style="width: 91%;" data-target="91"></div></div>
+                </div>
+
+                <div class="db-standing-bar-item">
+                  <div class="db-sb-header">
+                    <span>Build</span>
+                    <span class="mono-val text-violet">80%</span>
+                  </div>
+                  <div class="db-sb-track"><div class="db-sb-fill bg-violet" style="width: 80%;" data-target="80"></div></div>
+                </div>
+
+                <div class="db-standing-bar-item">
+                  <div class="db-sb-header">
+                    <span>Proof</span>
+                    <span class="mono-val text-lime">88%</span>
+                  </div>
+                  <div class="db-sb-track"><div class="db-sb-fill bg-lime" style="width: 88%;" data-target="88"></div></div>
+                </div>
+              </div>
+
+              <p class="db-standing-note mono-micro text-dim">Reflects consistency, not competition.</p>
+            </div>
+          </section>
+
+          <!-- ACHIEVEMENTS BADGES -->
+          <section class="db-section">
+            <div class="db-section-label text-lime">// ACHIEVEMENTS</div>
+
+            <div class="glass-card db-achievements-card spotlight-card">
+              <div class="db-badges-grid">
+                <div class="achievement-chip active">
+                  <span class="chip-icon">🔥</span>
+                  <div>
+                    <div class="chip-title">11-Day Streak</div>
+                    <div class="chip-sub">Unlocked</div>
+                  </div>
+                </div>
+
+                <div class="achievement-chip active">
+                  <span class="chip-icon">🚀</span>
+                  <div>
+                    <div class="chip-title">First Build</div>
+                    <div class="chip-sub">Unlocked</div>
+                  </div>
+                </div>
+
+                <div class="achievement-chip active">
+                  <span class="chip-icon">🛠️</span>
+                  <div>
+                    <div class="chip-title">10 Builds Shipped</div>
+                    <div class="chip-sub">Unlocked</div>
+                  </div>
+                </div>
+
+                <div class="achievement-chip active">
+                  <span class="chip-icon">📜</span>
+                  <div>
+                    <div class="chip-title">Portfolio Proof</div>
+                    <div class="chip-sub">Unlocked</div>
+                  </div>
+                </div>
+
+                <div class="achievement-chip muted">
+                  <span class="chip-icon">🎯</span>
+                  <div>
+                    <div class="chip-title">Halfway Point</div>
+                    <div class="chip-sub">Day 30 Lock</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
       </div>
-    </section>
 
-    <!-- SPACER for bottom nav -->
-    <div style="height:90px"></div>
-
+    </div>
   </main>
 
-  <!-- ───────────────────────────────────────────
-       FIXED BOTTOM NAVIGATION
-  ─────────────────────────────────────────── -->
+  <!-- FIXED BOTTOM NAVIGATION DOCK (MOBILE & TABLET) -->
   <nav class="db-bottom-nav" aria-label="Primary Navigation">
-    <a href="dashboard.html" class="db-nav-item db-nav-active" id="nav-home">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <a href="index.html" class="db-nav-item" id="nav-home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>HOME</span>
     </a>
-    <a href="/day/12" class="db-nav-item db-nav-today" id="nav-today">
+    <a href="day12.html" class="db-nav-item" id="nav-today">
       <div class="db-nav-today-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         <span>TODAY</span>
       </div>
     </a>
-    <a href="#" class="db-nav-item" id="nav-profile">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <a href="profile.html" class="db-nav-item" id="nav-profile">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       <span>PROFILE</span>
     </a>
   </nav>
 
-  <script type="module" src="/src/dashboard.js"></script>
+  <script type="module" src="src/dashboard.js"></script>
 </body>
 </html>

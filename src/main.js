@@ -1,411 +1,437 @@
-import { createIcons, Clock, Code2, Hammer, GitBranch, Box, Share2, ShieldCheck, Terminal } from 'lucide';
-import confetti from 'canvas-confetti';
+/* ==========================================================================
+   ABTALKS LANDING PAGE INTERACTIVE ENGINE (MOBILE-FIRST VANILLA JS)
+   ========================================================================== */
 
-// Initialize Lucide Icons
-createIcons({
-  icons: {
-    Clock,
-    Code2,
-    Hammer,
-    GitBranch,
-    Box,
-    Share2,
-    ShieldCheck,
-    Terminal
-  }
+document.addEventListener('DOMContentLoaded', () => {
+  initMobileNavigation();
+  initNavDropdown();
+  initConstellationCanvas();
+  initSpotlightCards();
+  initCircularCarousel();
+  initMetricsCounter();
+  initScrollReveal();
 });
 
-/* ==========================================================================
-   01. HERO CONSTELLATION CANVAS ANIMATION
-   ========================================================================== */
-function initHeroCanvas() {
-  const canvas = document.getElementById('hero-constellation-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+/* --------------------------------------------------------------------------
+   1. MOBILE NAVIGATION DRAWER
+   -------------------------------------------------------------------------- */
+function initMobileNavigation() {
+  const menuToggle = document.getElementById('mobile-menu-toggle');
+  const mobileDrawer = document.getElementById('mobile-menu-drawer');
 
-  let width, height;
-  let nodes = [];
-  const TOTAL_NODES = 60;
-  let animId;
+  if (!menuToggle || !mobileDrawer) return;
 
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    createNodes();
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileDrawer.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+
+  // Close drawer when tapping links
+  const drawerLinks = mobileDrawer.querySelectorAll('.drawer-link, a');
+  drawerLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      mobileDrawer.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   2. NAVBAR DROPDOWN MENU ENGINE
+   -------------------------------------------------------------------------- */
+function initNavDropdown() {
+  const toggleBtn = document.getElementById('nav-dropdown-toggle');
+  const dropdownWrapper = document.querySelector('.nav-dropdown-wrapper');
+  const dropdownMenu = document.getElementById('nav-dropdown-menu');
+
+  if (!toggleBtn || !dropdownWrapper || !dropdownMenu) return;
+
+  toggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = dropdownWrapper.classList.toggle('open');
+    toggleBtn.setAttribute('aria-expanded', isOpen);
+  });
+
+  // Close when clicking any link inside dropdown
+  const dropdownItems = dropdownMenu.querySelectorAll('.dropdown-item');
+  dropdownItems.forEach(item => {
+    item.addEventListener('click', () => {
+      dropdownWrapper.classList.remove('open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Close when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!dropdownWrapper.contains(e.target)) {
+      dropdownWrapper.classList.remove('open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dropdownWrapper.classList.contains('open')) {
+      dropdownWrapper.classList.remove('open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.focus();
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   3. SPOTLIGHT CARD ENGINE (MOUSE & TOUCH DRIVEN)
+   -------------------------------------------------------------------------- */
+function initSpotlightCards() {
+  const spotlightCards = document.querySelectorAll('.spotlight-card');
+
+  spotlightCards.forEach(card => {
+    // Mouse movement
+    card.addEventListener('mousemove', (e) => {
+      updateSpotlight(card, e.clientX, e.clientY);
+    });
+
+    // Touch movement (Mobile 390px)
+    card.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) {
+        updateSpotlight(card, e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    card.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches[0]) {
+        updateSpotlight(card, e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.setProperty('--mouse-x', `50%`);
+      card.style.setProperty('--mouse-y', `50%`);
+    });
+  });
+
+  function updateSpotlight(card, clientX, clientY) {
+    const rect = card.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+
+    card.style.setProperty('--mouse-x', `${x}px`);
+    card.style.setProperty('--mouse-y', `${y}px`);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. CIRCULAR CAROUSEL ENGINE (WITH 390px TOUCH SWIPE & KEYBOARD ACCESSIBILITY)
+   -------------------------------------------------------------------------- */
+function initCircularCarousel() {
+  const container = document.querySelector('.carousel-container');
+  const cards = document.querySelectorAll('.carousel-card');
+  const prevBtn = document.querySelector('.carousel-nav-btn.prev');
+  const nextBtn = document.querySelector('.carousel-nav-btn.next');
+  const dotsContainer = document.querySelector('.carousel-dots');
+  const wrapper = document.querySelector('.carousel-wrapper');
+
+  if (!container || cards.length === 0) return;
+
+  const total = cards.length;
+  let activeIndex = 0;
+  let autoplayTimer = null;
+  let isHovered = false;
+
+  // Touch Swipe State
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  // Create dot indicators
+  if (dotsContainer) {
+    dotsContainer.innerHTML = '';
+    cards.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = `carousel-dot ${idx === 0 ? 'active' : ''}`;
+      dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+      dot.addEventListener('click', () => {
+        goToSlide(idx);
+        resetAutoplay();
+      });
+      dotsContainer.appendChild(dot);
+    });
   }
 
-  function createNodes() {
-    nodes = [];
-    // Generate a stylized constellation path across the screen
-    for (let i = 0; i < TOTAL_NODES; i++) {
-      const progress = i / TOTAL_NODES;
-      const x = (width * 0.1) + (progress * width * 0.8) + (Math.sin(i * 0.5) * 30);
-      const y = (height * 0.2) + (progress * height * 0.6) + (Math.cos(i * 0.8) * 40);
-      
-      nodes.push({
-        id: i + 1,
-        x,
-        y,
-        baseX: x,
-        baseY: y,
-        active: i === 0, // Day 01 is active!
-        completed: i === 0,
-        radius: i === 0 ? 6 : 2.5,
-        angle: Math.random() * Math.PI * 2,
-        speed: 0.02 + Math.random() * 0.02
+  function updateCarousel() {
+    const isMobile = window.innerWidth < 768;
+    const isTablet = window.innerWidth < 1024;
+    
+    // 390px Mobile Arc Geometry Parameters
+    const stepX = isMobile ? 115 : isTablet ? 190 : 270;
+    const stepY = isMobile ? 8 : 16;
+
+    cards.forEach((card, idx) => {
+      let offset = (idx - activeIndex + total) % total;
+      if (offset > total / 2) offset -= total;
+
+      const absOffset = Math.abs(offset);
+      const sign = Math.sign(offset);
+
+      let translateX = sign * stepX * (absOffset === 2 ? 1.65 : absOffset);
+      let translateY = absOffset * stepY;
+      let scale = isMobile ? (absOffset === 0 ? 1 : 0.82) : (1 - absOffset * 0.15);
+      let opacity = absOffset === 0 ? 1 : absOffset === 1 ? (isMobile ? 0.55 : 0.7) : 0.25;
+      let zIndex = 10 - absOffset * 2;
+      let blur = absOffset === 2 ? 1 : 0;
+
+      card.style.transform = `translate3d(${translateX}px, ${translateY}px, 0px) scale(${scale})`;
+      card.style.opacity = opacity;
+      card.style.zIndex = zIndex;
+      card.style.filter = blur > 0 ? `blur(${blur}px)` : 'none';
+      card.classList.toggle('active', offset === 0);
+
+      // Tap non-active card on 390px screen to rotate into view
+      card.onclick = () => {
+        if (offset !== 0) {
+          goToSlide(idx);
+          resetAutoplay();
+        }
+      };
+    });
+
+    // Update dot states
+    const dots = dotsContainer?.querySelectorAll('.carousel-dot');
+    if (dots) {
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === activeIndex);
       });
     }
   }
 
-  let lightPulsePos = 0;
-
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-
-    // Draw thin connecting constellation lines
-    ctx.beginPath();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i < nodes.length - 1; i++) {
-      ctx.moveTo(nodes[i].x, nodes[i].y);
-      ctx.lineTo(nodes[i + 1].x, nodes[i + 1].y);
-    }
-    ctx.stroke();
-
-    // Draw active light beam pulse along nodes
-    lightPulsePos = (lightPulsePos + 0.3) % nodes.length;
-    const currIdx = Math.floor(lightPulsePos);
-    const nextIdx = (currIdx + 1) % nodes.length;
-    if (nodes[currIdx] && nodes[nextIdx]) {
-      const interpX = nodes[currIdx].x + (nodes[nextIdx].x - nodes[currIdx].x) * (lightPulsePos - currIdx);
-      const interpY = nodes[currIdx].y + (nodes[nextIdx].y - nodes[currIdx].y) * (lightPulsePos - currIdx);
-      
-      ctx.beginPath();
-      ctx.arc(interpX, interpY, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#a3e635';
-      ctx.shadowBlur = 12;
-      ctx.shadowColor = '#a3e635';
-      ctx.fill();
-      ctx.shadowBlur = 0;
-    }
-
-    // Render each node point
-    nodes.forEach((node, i) => {
-      // Subtle float motion
-      node.angle += node.speed;
-      node.y = node.baseY + Math.sin(node.angle) * 4;
-
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-
-      if (i === 0) {
-        // Day 01 glowing electric lime
-        ctx.fillStyle = '#a3e635';
-        ctx.shadowBlur = 16;
-        ctx.shadowColor = '#a3e635';
-        ctx.fill();
-        ctx.shadowBlur = 0;
-      } else if (i < 14) {
-        // Completed days glow lime
-        ctx.fillStyle = 'rgba(163, 230, 53, 0.6)';
-        ctx.fill();
-      } else {
-        // Future days dim stroke
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-    });
-
-    animId = requestAnimationFrame(draw);
+  function goToSlide(idx) {
+    activeIndex = (idx + total) % total;
+    updateCarousel();
   }
 
-  window.addEventListener('resize', resize);
-  resize();
-  draw();
-}
+  function nextSlide() {
+    goToSlide(activeIndex + 1);
+  }
 
-/* ==========================================================================
-   02. MOBILE DRAWER NAVIGATION
-   ========================================================================== */
-function initMobileMenu() {
-  const toggleBtn = document.getElementById('mobile-menu-toggle');
-  const drawer = document.getElementById('mobile-menu-drawer');
-  const drawerLinks = document.querySelectorAll('.drawer-link');
+  function prevSlide() {
+    goToSlide(activeIndex - 1);
+  }
 
-  if (!toggleBtn || !drawer) return;
-
-  toggleBtn.addEventListener('click', () => {
-    drawer.classList.toggle('active');
-  });
-
-  drawerLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      drawer.classList.remove('active');
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      resetAutoplay();
     });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      resetAutoplay();
+    });
+  }
+
+  // Mobile Touch Swipe Handlers (390px)
+  if (wrapper) {
+    wrapper.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches[0]) {
+        touchStartX = e.touches[0].clientX;
+      }
+    }, { passive: true });
+
+    wrapper.addEventListener('touchend', (e) => {
+      if (e.changedTouches && e.changedTouches[0]) {
+        touchEndX = e.changedTouches[0].clientX;
+        handleSwipe();
+      }
+    }, { passive: true });
+  }
+
+  function handleSwipe() {
+    const swipeDistance = touchEndX - touchStartX;
+    if (Math.abs(swipeDistance) > 40) {
+      if (swipeDistance < 0) {
+        nextSlide(); // Swipe left
+      } else {
+        prevSlide(); // Swipe right
+      }
+      resetAutoplay();
+    }
+  }
+
+  // Autoplay Logic
+  function startAutoplay() {
+    stopAutoplay();
+    autoplayTimer = setInterval(() => {
+      if (!isHovered) {
+        nextSlide();
+      }
+    }, 4000);
+  }
+
+  function stopAutoplay() {
+    if (autoplayTimer) clearInterval(autoplayTimer);
+  }
+
+  function resetAutoplay() {
+    stopAutoplay();
+    startAutoplay();
+  }
+
+  if (wrapper) {
+    wrapper.addEventListener('mouseenter', () => { isHovered = true; });
+    wrapper.addEventListener('mouseleave', () => { isHovered = false; });
+    wrapper.addEventListener('focusin', () => { isHovered = true; });
+    wrapper.addEventListener('focusout', () => { isHovered = false; });
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    const isVisible = wrapper && wrapper.getBoundingClientRect().top < window.innerHeight && wrapper.getBoundingClientRect().bottom > 0;
+    if (isVisible) {
+      if (e.key === 'ArrowRight') {
+        nextSlide();
+        resetAutoplay();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+        resetAutoplay();
+      }
+    }
   });
+
+  window.addEventListener('resize', updateCarousel);
+
+  // Initial render & timer launch
+  updateCarousel();
+  startAutoplay();
 }
 
-/* ==========================================================================
-   03. INTERACTION 01 — 60 -> 1 COMPRESSION SLIDER
-   ========================================================================== */
-function initCompressionSlider() {
-  const counterEl = document.getElementById('compression-counter');
-  const buttons = document.querySelectorAll('.compression-controls .step-btn');
-  const revealHeadline = document.getElementById('compression-reveal-headline');
+/* --------------------------------------------------------------------------
+   5. METRICS COUNT-UP COUNTER ANIMATION
+   -------------------------------------------------------------------------- */
+function initMetricsCounter() {
+  const metricsSection = document.querySelector('.metrics-panel');
+  const numbers = document.querySelectorAll('.metric-number');
 
-  const messages = {
-    '60': {
-      text: '60 DAYS',
-      headline: 'SOUNDS LIKE A HUGE COMMITMENT.',
-      class: 'text-gradient-purple'
-    },
-    '30': {
-      text: '30 DAYS',
-      headline: 'HALF A MONTH OF BUILDING.',
-      class: 'text-gradient-purple'
-    },
-    '10': {
-      text: '10 DAYS',
-      headline: 'JUST A SHORT 10-DAY SPRINT.',
-      class: 'text-gradient-lime'
-    },
-    '1': {
-      text: '1 DAY',
-      headline: 'YOU ONLY HAVE TO DO TODAY.',
-      class: 'text-lime'
-    }
-  };
+  if (!metricsSection || numbers.length === 0) return;
 
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.target;
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+  let hasAnimated = false;
 
-      if (messages[target]) {
-        counterEl.textContent = messages[target].text;
-        revealHeadline.textContent = messages[target].headline;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !hasAnimated) {
+        hasAnimated = true;
+        animateNumbers();
       }
     });
-  });
+  }, { threshold: 0.2 });
+
+  observer.observe(metricsSection);
+
+  function animateNumbers() {
+    numbers.forEach(el => {
+      const target = parseInt(el.getAttribute('data-target'), 10);
+      if (isNaN(target)) return;
+
+      const duration = 1500;
+      const startTime = performance.now();
+
+      function update(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        const current = Math.floor(ease * target);
+
+        el.textContent = current.toLocaleString('en-US') + '+';
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          el.textContent = target.toLocaleString('en-US') + '+';
+        }
+      }
+
+      requestAnimationFrame(update);
+    });
+  }
 }
 
-/* ==========================================================================
-   04. KINETIC TYPOGRAPHY SCROLL OBSERVER
-   ========================================================================== */
-function initKineticScroll() {
-  const rows = document.querySelectorAll('.kinetic-word-row');
-  const cards = document.querySelectorAll('.protocol-card');
+/* --------------------------------------------------------------------------
+   6. SCROLL REVEAL ANIMATIONS
+   -------------------------------------------------------------------------- */
+function initScrollReveal() {
+  const revealElements = document.querySelectorAll('.reveal-on-scroll');
+
+  if (revealElements.length === 0) return;
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('active');
+        entry.target.classList.add('is-visible');
       }
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.1 });
 
-  rows.forEach(row => observer.observe(row));
+  revealElements.forEach(el => observer.observe(el));
+}
 
-  // Interactive Card Selection
-  cards.forEach(card => {
-    card.addEventListener('click', () => {
-      cards.forEach(c => c.classList.remove('active'));
-      card.classList.add('active');
-    });
+/* --------------------------------------------------------------------------
+   7. HERO CONSTELLATION CANVAS (390px LIGHTWEIGHT)
+   -------------------------------------------------------------------------- */
+function initConstellationCanvas() {
+  const canvas = document.getElementById('hero-constellation-canvas');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
   });
-}
 
-/* ==========================================================================
-   05. PROOF WALL 60 MODULES GENERATOR & POPOVER MODAL
-   ========================================================================== */
-const DAY_PROJECTS = {
-  1: { title: "GitHub Profile Analyzer", code: "const user = await fetch('https://api.github.com/users/octocat');\nconsole.log('Repos:', user.public_repos);" },
-  2: { title: "REST API Rate Limiter", code: "const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 100 });" },
-  3: { title: "JWT Auth Scaffold", code: "const token = jwt.sign({ id: user.id }, SECRET, { expiresIn: '24h' });" },
-  4: { title: "Markdown Blog Engine", code: "const html = marked.parse('# Hello Day 04 Builder');" },
-  5: { title: "CLI File Encrypter", code: "const cipher = crypto.createCipheriv('aes-256-cbc', key, iv);" },
-  6: { title: "Redis Cache Wrapper", code: "await redis.set('user:101', JSON.stringify(data), 'EX', 3600);" },
-  7: { title: "API Gateway Router 🔥", code: "app.use('/v1/users', proxy('https://user-service.internal'));" },
-  8: { title: "PostgreSQL Migration Tool", code: "await db.query('ALTER TABLE users ADD COLUMN bio TEXT');" },
-  9: { title: "Cron Task Scheduler", code: "cron.schedule('0 0 * * *', () => backupDatabase());" },
-  10: { title: "GraphQL Schema Builder", code: "const typeDefs = gql` type Query { hero: Developer } `;" },
-  11: { title: "S3 Image Uploader", code: "const upload = await s3.upload({ Bucket: 'proof', Key: filename }).promise();" },
-  12: { title: "WebSocket Live Dashboard", code: "ws.on('message', (msg) => broadcastToClients(msg));" },
-  13: { title: "Docker Container Health Monitor", code: "const container = docker.getContainer(id); await container.inspect();" },
-  14: { title: "SQL Query Profiler", code: "console.time('DB Query'); await db.select(); console.timeEnd('DB Query');" }
-};
+  const particleCount = width < 768 ? 20 : 35;
+  const particles = Array.from({ length: particleCount }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+    radius: Math.random() * 1.8 + 1
+  }));
 
-function initProofWall() {
-  const grid = document.getElementById('proof-wall-grid');
-  const popover = document.getElementById('proof-day-popover');
-  const popoverDayTitle = document.getElementById('popover-day-title');
-  const popoverProjectTitle = document.getElementById('popover-project-name');
-  const popoverCode = document.getElementById('popover-code');
-  const closeBtn = document.getElementById('close-popover');
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = 'rgba(132, 204, 22, 0.4)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
 
-  if (!grid) return;
+    particles.forEach((p, i) => {
+      p.x += p.vx;
+      p.y += p.vy;
 
-  grid.innerHTML = '';
+      if (p.x < 0 || p.x > width) p.vx *= -1;
+      if (p.y < 0 || p.y > height) p.vy *= -1;
 
-  for (let day = 1; day <= 60; day++) {
-    const mod = document.createElement('div');
-    mod.className = `proof-module ${day <= 14 ? 'completed' : ''}`;
-    mod.textContent = day < 10 ? `0${day}` : `${day}`;
-    mod.title = `Day ${day}`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fill();
 
-    mod.addEventListener('click', () => {
-      const proj = DAY_PROJECTS[day] || {
-        title: `Day ${day}: Advanced Project`,
-        code: `// Day ${day} Proof Code\nconsole.log('Project Day ${day} Shipped!');`
-      };
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dx = p.x - p2.x;
+        const dy = p.y - p2.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
 
-      popoverDayTitle.textContent = `DAY ${day < 10 ? '0' + day : day}`;
-      popoverProjectTitle.textContent = proj.title;
-      popoverCode.textContent = proj.code;
-
-      popover.classList.remove('hidden');
-    });
-
-    grid.appendChild(mod);
-  }
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', () => {
-      popover.classList.add('hidden');
-    });
-  }
-}
-
-/* ==========================================================================
-   06. DEVELOPER DNA TRACK SWITCHER
-   ========================================================================== */
-function initDeveloperDNA() {
-  const buttons = document.querySelectorAll('.track-btn');
-  const fills = document.querySelectorAll('.bar-fill');
-  const vals = document.querySelectorAll('.bar-header .mono-val');
-
-  const tracks = {
-    fullstack: [
-      { name: '80%', width: '80%' },
-      { name: '60%', width: '60%' },
-      { name: '90%', width: '90%' },
-      { name: '100%', width: '100%' },
-      { name: '70%', width: '70%' }
-    ],
-    systems: [
-      { name: '50%', width: '50%' },
-      { name: '95%', width: '95%' },
-      { name: '100%', width: '100%' },
-      { name: '100%', width: '100%' },
-      { name: '85%', width: '85%' }
-    ]
-  };
-
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const trackKey = btn.dataset.track;
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const data = tracks[trackKey];
-      if (data) {
-        fills.forEach((fill, idx) => {
-          fill.style.width = data[idx].width;
-        });
-        vals.forEach((val, idx) => {
-          val.textContent = data[idx].name;
-        });
+        if (dist < 110) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
       }
     });
-  });
-}
 
-/* ==========================================================================
-   07. FINAL CTA HOVER BEAM EFFECT
-   ========================================================================== */
-function initFinalCtaBeam() {
-  const btn = document.getElementById('final-cta-btn');
-  const beam = document.getElementById('beam-line');
-
-  if (!btn || !beam) return;
-
-  btn.addEventListener('mouseenter', () => {
-    beam.style.width = '100%';
-  });
-
-  btn.addEventListener('mouseleave', () => {
-    beam.style.width = '0%';
-  });
-}
-
-/* ==========================================================================
-   08. INTERACTIVE DAY 01 MISSION CONTROL MODAL & SIMULATOR
-   ========================================================================== */
-function initMissionModal() {
-  const modal = document.getElementById('mission-modal');
-  const closeBtn = document.getElementById('close-modal');
-  const openBtns = document.querySelectorAll('.btn-open-modal');
-  const runCodeBtn = document.getElementById('btn-run-code');
-  const textarea = document.getElementById('sandbox-input');
-  const outputLog = document.getElementById('sandbox-output');
-  const completeBtn = document.getElementById('btn-complete-day01');
-
-  openBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      modal.classList.remove('hidden');
-    });
-  });
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', () => {
-      modal.classList.add('hidden');
-    });
+    requestAnimationFrame(animate);
   }
 
-  // Code Demo Output Simulation
-  if (runCodeBtn && textarea && outputLog) {
-    runCodeBtn.addEventListener('click', () => {
-      outputLog.textContent = "Running test output...";
-      setTimeout(() => {
-        outputLog.textContent = `[SUCCESS] Output: "Prashant has 18 public repos! 🚀"`;
-      }, 500);
-    });
-  }
-
-  // Complete Day 01 & Confetti Celebration
-  if (completeBtn) {
-    completeBtn.addEventListener('click', () => {
-      confetti({
-        particleCount: 120,
-        spread: 80,
-        origin: { y: 0.6 }
-      });
-
-      completeBtn.textContent = "DAY 01 PROOF UNLOCKED! 🔥";
-      completeBtn.style.background = "#22c55e";
-
-      setTimeout(() => {
-        modal.classList.add('hidden');
-        completeBtn.textContent = "SIMULATE COMMIT & UNLOCK DAY 01 →";
-        completeBtn.style.background = "";
-      }, 1800);
-    });
-  }
+  animate();
 }
-
-/* ==========================================================================
-   DOM CONTENT LOADED INITIALIZATION
-   ========================================================================== */
-document.addEventListener('DOMContentLoaded', () => {
-  initHeroCanvas();
-  initMobileMenu();
-  initCompressionSlider();
-  initKineticScroll();
-  initProofWall();
-  initDeveloperDNA();
-  initFinalCtaBeam();
-  initMissionModal();
-});
