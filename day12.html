@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABTalks — Challenge Day 12 · GitHub Profile Analyzer</title>
+  <meta name="description" content="Challenge Day 12 of 60: Build a GitHub Profile Analyzer. Mission, task checklist, interactive proof submission, and shareable Holo proof card.">
+  <meta name="theme-color" content="#09090B">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="src/day12.css">
+</head>
+<body>
+
+  <!-- SVG Grunge Distortion Filter for Handwritten Logo Character -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <filter id="grunge-distort">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Ambient Grid & Glow Background -->
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow glow-top-left" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom-right" aria-hidden="true"></div>
+
+  <!-- 1. TOP NAVIGATION -->
+  <header class="day-header">
+    <div class="container day-header-container">
+      <div class="day-header-top">
+        <a href="dashboard.html" class="day-back-btn" aria-label="Back to Dashboard">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>BACK TO DASHBOARD</span>
+        </a>
+
+        <div class="day-header-title">
+          <a href="index.html" class="nav-brand" style="font-size: 1rem;" aria-label="ABTalks Home">
+            <span class="brand-node"></span>
+            <span class="brand-name">ABTALKS</span>
+          </a>
+          <span class="day-header-pill mono-val">DAY 12 / 60</span>
+        </div>
+
+        <div class="day-header-right">
+          <!-- State Selector Dropdown -->
+          <div class="day-state-dropdown" id="state-dropdown">
+            <button class="day-more-btn" aria-label="Preview State Menu" id="more-btn">⋯</button>
+            <div class="day-state-menu glass-card" id="state-menu">
+              <span class="menu-label mono-micro text-dim">PREVIEW STATE</span>
+              <button class="menu-item active" data-state="in-progress">MISSION ACTIVE</button>
+              <button class="menu-item" data-state="one-proof">1 / 2 PROOFS</button>
+              <button class="menu-item" data-state="completed">COMPLETED ✓</button>
+              <button class="menu-item" data-state="not-started">NOT STARTED</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CHALLENGE PAGE CONTENT WRAPPER -->
+  <main class="day-main-wrapper">
+    <div class="container">
+
+      <!-- 2. CHALLENGE PROGRESS BAR CARD -->
+      <section class="day-section">
+        <div class="glass-card day-progress-bar-card spotlight-card">
+          <div class="dpb-header">
+            <div class="dpb-count">
+              <span class="dpb-num mono-val text-lime">DAY 12 OF 60</span>
+              <span class="dpb-total text-dim">• 60-DAY BUILDER COHORT</span>
+            </div>
+            <span class="dpb-pct mono-val text-lime" id="dpb-pct-label">20% COMPLETE</span>
+          </div>
+
+          <div class="dpb-track">
+            <div class="dpb-fill" id="dpb-fill" style="width: 20%;"></div>
+          </div>
+
+          <div class="dpb-sub-text">
+            <span class="mono-micro text-dim">NEXT MILESTONE: <span class="text-violet font-bold">DAY 15 BUILDER</span></span>
+            <span class="mono-micro text-lime font-bold">3 DAYS TO GO</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. WORKFLOW PROTOCOL BAR (REFERENCE IMAGE MATCH) -->
+      <section class="day-section">
+        <div class="workflow-protocol-container">
+          <div class="wf-protocol-bar">
+            
+            <!-- 1. BUILD -->
+            <div class="wf-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0-.83-.83-.83-2.17 0-3L12 9"/>
+                <path d="M17.64 15 22 10.64"/>
+                <path d="m20.91 3.09-2.73-2.73a1 1 0 0 0-1.41 0L10.5 6.64l6.86 6.86 6.27-6.27a1 1 0 0 0 0-1.41z"/>
+              </svg>
+              <span>BUILD</span>
+            </div>
+
+            <div class="wf-line"></div>
+
+            <!-- 2. GITHUB -->
+            <div class="wf-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="6" x2="6" y1="3" y2="15"/>
+                <circle cx="18" cy="6" r="3"/>
+                <circle cx="6" cy="18" r="3"/>
+                <path d="M18 9a9 9 0 0 1-9 9"/>
+              </svg>
+              <span>GITHUB</span>
+            </div>
+
+            <div class="wf-line"></div>
+
+            <!-- 3. PROJECT -->
+            <div class="wf-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" x2="12" y1="22.08" y2="12"/>
+              </svg>
+              <span>PROJECT</span>
+            </div>
+
+            <div class="wf-line"></div>
+
+            <!-- 4. LINKEDIN -->
+            <div class="wf-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/>
+                <line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>
+              </svg>
+              <span>LINKEDIN</span>
+            </div>
+
+            <div class="wf-line"></div>
+
+            <!-- 5. PROOF -->
+            <div class="wf-item wf-item-proof">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>PROOF</span>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. GRADIENT BOLD MISSION HERO CARD -->
+      <section class="day-section">
+        <div class="gradient-bold-card day-mission-hero-wrap" id="day-mission-hero">
+          <!-- Animated Background Blob -->
+          <div class="gradient-blob-container" aria-hidden="true">
+            <div class="gradient-blob"></div>
+          </div>
+
+          <!-- Glass Foreground Layer -->
+          <div class="glass-surface dmh-inner">
+            <div class="dmh-top">
+              <span class="mono-micro text-lime">MISSION #012</span>
+              <span class="pill pill-lime" id="hero-status-badge">MISSION ACTIVE</span>
+            </div>
+
+            <h1 class="dmh-title">GITHUB PROFILE ANALYZER</h1>
+            <p class="dmh-subtitle">Build a tool that turns a GitHub profile into useful developer insights.</p>
+
+            <div class="dmh-meta-row">
+              <span class="tag">⏱️ 45 MIN</span>
+              <span class="tag">INTERMEDIATE</span>
+              <span class="tag text-lime">BUILD + PROVE</span>
+            </div>
+
+            <!-- Terminal Code Simulation Preview -->
+            <div class="dmh-code-preview">
+              <div class="dcp-topbar">
+                <span class="dcp-dot red"></span>
+                <span class="dcp-dot yellow"></span>
+                <span class="dcp-dot green"></span>
+                <span class="dcp-title mono-micro text-dim">analyzer.js</span>
+              </div>
+              <pre class="dcp-code"><code><span class="c-keyword">const</span> res = <span class="c-keyword">await</span> fetch(<span class="c-string">`https://api.github.com/users/${username}`</span>);
+<span class="c-keyword">const</span> profile = <span class="c-keyword">await</span> res.json();
+<span class="c-keyword">return</span> analyzeDevDNA(profile.public_repos, profile.followers);</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TWO COLUMN CONTENT GRID (DESKTOP) / SINGLE COLUMN (MOBILE) -->
+      <div class="day-content-grid">
+
+        <!-- LEFT COLUMN: TARGET CHECKLIST & YOUR BUILD TIMELINE -->
+        <div class="day-grid-main">
+
+          <!-- 5. TODAY'S TARGET CHECKLIST -->
+          <section class="day-section">
+            <div class="day-section-row">
+              <div class="day-section-label text-lime">// TODAY'S TARGET</div>
+              <span class="mono-val text-lime font-bold" id="target-count">6 / 8 DONE</span>
+            </div>
+
+            <div class="glass-card day-target-card spotlight-card">
+              <ul class="day-checklist" id="target-checklist">
+                <li class="dcl-item done">
+                  <label class="dcl-label">
+                    <input type="checkbox" checked class="dcl-input">
+                    <span class="dcl-custom-cb">✓</span>
+                    <span class="dcl-text">GitHub username input field</span>
+                  </label>
+                </li>
+                <li class="dcl-item done">
+                  <label class="dcl-label">
+                    <input type="checkbox" checked class="dcl-input">
+                    <span class="dcl-custom-cb">✓</span>
+                    <span class="dcl-text">Fetch GitHub API profile data</span>
+                  </label>
+                </li>
+                <li class="dcl-item done">
+                  <label class="dcl-label">
+                    <input type="checkbox" checked class="dcl-input">
+                    <span class="dcl-custom-cb">✓</span>
+                    <span class="dcl-text">Display repository statistics & count</span>
+                  </label>
+                </li>
+                <li class="dcl-item done">
+                  <label class="dcl-label">
+                    <input type="checkbox" checked class="dcl-input">
+                    <span class="dcl-custom-cb">✓</span>
+                    <span class="dcl-text">Display top languages used</span>
+                  </label>
+                </li>
+                <li class="dcl-item done">
+                  <label class="dcl-label">
+                    <input type="checkbox" checked class="dcl-input">
+                    <span class="dcl-custom-cb">✓</span>
+                    <span class="dcl-text">Show contribution / activity info</span>
+                  </label>
+                </li>
+                <li class="dcl-item done">
+                  <label class="dcl-label">
+                    <input type="checkbox" checked class="dcl-input">
+                    <span class="dcl-custom-cb">✓</span>
+                    <span class="dcl-text">Make interface mobile responsive</span>
+                  </label>
+                </li>
+                <li class="dcl-item">
+                  <label class="dcl-label">
+                    <input type="checkbox" class="dcl-input" id="cb-github">
+                    <span class="dcl-custom-cb"></span>
+                    <span class="dcl-text">Push project to GitHub</span>
+                  </label>
+                </li>
+                <li class="dcl-item">
+                  <label class="dcl-label">
+                    <input type="checkbox" class="dcl-input" id="cb-linkedin">
+                    <span class="dcl-custom-cb"></span>
+                    <span class="dcl-text">Share progress on LinkedIn</span>
+                  </label>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 6. YOUR BUILD VERTICAL TIMELINE -->
+          <section class="day-section">
+            <div class="day-section-label text-lime">// YOUR BUILD TIMELINE</div>
+
+            <div class="glass-card day-timeline-card spotlight-card">
+              <div class="vertical-timeline">
+                
+                <!-- Stage 01 -->
+                <div class="timeline-step step-done">
+                  <div class="timeline-marker">✓</div>
+                  <div class="timeline-content">
+                    <span class="mono-micro text-lime">01 — SETUP</span>
+                    <h4 class="timeline-title">Initialize Vite + HTML structure</h4>
+                    <span class="mono-micro text-dim">Completed</span>
+                  </div>
+                </div>
+
+                <!-- Stage 02 -->
+                <div class="timeline-step step-done">
+                  <div class="timeline-marker">✓</div>
+                  <div class="timeline-content">
+                    <span class="mono-micro text-lime">02 — CORE BUILD</span>
+                    <h4 class="timeline-title">Fetch API & render user stats</h4>
+                    <span class="mono-micro text-dim">Completed</span>
+                  </div>
+                </div>
+
+                <!-- Stage 03 -->
+                <div class="timeline-step step-active">
+                  <div class="timeline-marker">🔥</div>
+                  <div class="timeline-content">
+                    <span class="mono-micro text-lime">03 — POLISH</span>
+                    <h4 class="timeline-title">Responsive styling & edge cases</h4>
+                    <span class="pill pill-lime">CURRENT STAGE</span>
+                  </div>
+                </div>
+
+                <!-- Stage 04 -->
+                <div class="timeline-step step-pending">
+                  <div class="timeline-marker">04</div>
+                  <div class="timeline-content">
+                    <span class="mono-micro text-dim">04 — GITHUB</span>
+                    <h4 class="timeline-title text-dim">Push repository to GitHub</h4>
+                    <span class="mono-micro text-dim">Pending</span>
+                  </div>
+                </div>
+
+                <!-- Stage 05 -->
+                <div class="timeline-step step-pending">
+                  <div class="timeline-marker">05</div>
+                  <div class="timeline-content">
+                    <span class="mono-micro text-dim">05 — LINKEDIN</span>
+                    <h4 class="timeline-title text-dim">Post proof & share learnings</h4>
+                    <span class="mono-micro text-dim">Pending</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN: MINIMUM BUILD MODE CARD & PROVE YOUR BUILD CARDS (EXACT REFERENCE MATCH) -->
+        <div class="day-grid-sidebar">
+
+          <!-- 7. MINIMUM BUILD MODE CARD -->
+          <section class="day-section">
+            <div class="day-section-label text-orange">// MINIMUM BUILD MODE</div>
+
+            <div class="glass-card day-proof-hero-card day-orange-glow spotlight-card spotlight-orange">
+              
+              <div class="dph-header">
+                <span class="dph-icon text-orange">⚡</span>
+                <div>
+                  <h3 class="dph-title text-orange">LOW ENERGY?</h3>
+                  <p class="dph-sub text-dim">Complete the minimum viable version.</p>
+                </div>
+              </div>
+
+              <!-- 3 Time Steps Grid (15 MIN / 10 MIN / 5 MIN) -->
+              <div class="dph-steps-grid">
+                <div class="dph-step">
+                  <span class="dph-step-val text-lime mono-val">15 MIN</span>
+                  <span class="dph-step-lbl">Build Core UI</span>
+                </div>
+                <div class="dph-step">
+                  <span class="dph-step-val text-violet mono-val">10 MIN</span>
+                  <span class="dph-step-lbl">Connect API</span>
+                </div>
+                <div class="dph-step">
+                  <span class="dph-step-val text-orange mono-val">5 MIN</span>
+                  <span class="dph-step-lbl">Push & Prove</span>
+                </div>
+              </div>
+
+              <!-- Total Time Box -->
+              <div class="dph-total-row">
+                <span class="mono-micro text-dim">TOTAL TIME =</span>
+                <span class="mono-val text-lime">30 MINUTES</span>
+              </div>
+
+              <button class="btn-secondary btn-orange-hover w-full text-center" id="start-minimum-btn">
+                <span>START MINIMUM BUILD →</span>
+              </button>
+
+              <p class="dph-note text-dim">"A smaller build is better than another missed day."</p>
+            </div>
+          </section>
+
+          <!-- 8. PROVE YOUR BUILD CARDS (EXACT MATCH TO REFERENCE IMAGE) -->
+          <section class="day-section" id="proof-section">
+            <div class="day-section-label font-bold text-white">PROVE YOUR BUILD</div>
+            <p class="day-section-sub text-dim">Your code is your proof.</p>
+
+            <!-- GITHUB REPOSITORY CARD -->
+            <div class="glass-card day-standalone-proof-card spotlight-card" id="github-proof-card">
+              <div class="dpic-header">
+                <div class="dpic-icon-wrap">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span class="mono-micro font-bold text-white">GITHUB REPOSITORY</span>
+                </div>
+                <span class="dpic-status text-dim" id="github-status-tag">PENDING</span>
+              </div>
+
+              <div class="dpic-input-pill">
+                <input type="text" id="github-url-input" class="dpic-input mono-val" value="github.com/alokdev/github-profi" placeholder="github.com/username/project">
+              </div>
+
+              <button class="btn-verify-lime w-full" id="verify-github-btn">
+                <span>VERIFY REPOSITORY →</span>
+              </button>
+
+              <div class="dpic-feedback" id="github-feedback" style="display:none;">
+                <div class="dfb-step"><span class="dfb-icon">⏳</span><span>Connecting to GitHub API...</span></div>
+                <div class="dfb-step"><span class="dfb-icon">✓</span><span class="text-lime">Repository found & public</span></div>
+                <div class="dfb-step"><span class="dfb-icon">✓</span><span class="text-lime">Recent commit detected</span></div>
+              </div>
+            </div>
+
+            <!-- LINKEDIN PROOF CARD -->
+            <div class="glass-card day-standalone-proof-card spotlight-card spotlight-violet" id="linkedin-proof-card" style="margin-top: 18px;">
+              <div class="dpic-header">
+                <div class="dpic-icon-wrap">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#8B5CF6">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                  <span class="mono-micro font-bold text-violet">LINKEDIN PROOF</span>
+                </div>
+                <span class="dpic-status text-dim" id="linkedin-status-tag">PENDING</span>
+              </div>
+
+              <div class="dpic-input-pill">
+                <input type="text" id="linkedin-url-input" class="dpic-input mono-val" value="linkedin.com/posts/alokdev_abta" placeholder="linkedin.com/posts/...">
+              </div>
+
+              <button class="btn-verify-violet w-full" id="verify-linkedin-btn">
+                <span>VERIFY LINKEDIN POST →</span>
+              </button>
+
+              <div class="dpic-feedback" id="linkedin-feedback" style="display:none;">
+                <div class="dfb-step"><span class="dfb-icon">✓</span><span class="text-violet">Post link added</span></div>
+                <div class="dfb-step"><span class="dfb-icon">✓</span><span class="text-lime">Proof verified successfully</span></div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+
+      <!-- 9. GRADIENT BOLD COMPLETION BANNER (REVEALED ON PROOF VERIFICATION) -->
+      <section class="day-section" id="completion-banner-section" style="display:none; margin-top: 32px;">
+        <div class="gradient-bold-card day-completion-banner-wrap">
+          <div class="gradient-blob-container" aria-hidden="true">
+            <div class="gradient-blob"></div>
+          </div>
+
+          <div class="glass-surface dcb-inner">
+            <div class="dcb-top">
+              <span class="mono-micro text-lime">CHALLENGE DAY 12 PROVEN ✓</span>
+              <span class="pill pill-lime">100% COMPLETE</span>
+            </div>
+
+            <h2 class="dcb-title text-gradient-lime">CHALLENGE DAY COMPLETE</h2>
+
+            <div class="dcb-rewards-grid">
+              <div class="dcb-reward-pill"><span class="text-lime">+1</span> BUILD</div>
+              <div class="dcb-reward-pill"><span class="text-violet">+1</span> COMMIT</div>
+              <div class="dcb-reward-pill"><span class="text-orange">+1</span> PUBLIC PROOF</div>
+              <div class="dcb-reward-pill"><span class="text-lime">+1</span> DAY JOURNEY</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. HOLO SHAREABLE PROOF CARD (REVEALED ON PROOF VERIFICATION) -->
+      <section class="day-section" id="proof-card-section" style="display:none; margin-top: 32px;">
+        <div class="day-section-row">
+          <div class="day-section-label text-lime">// SHAREABLE PROOF CARD (3D HOLO)</div>
+          <div class="card-theme-toggle">
+            <button class="theme-btn active" id="theme-dark">DARK</button>
+            <button class="theme-btn" id="theme-light">LIGHT</button>
+          </div>
+        </div>
+
+        <!-- 3D Holo Card Container -->
+        <div class="holo-card-wrapper" id="shareable-proof-holo-wrapper" style="margin-top: 14px;">
+          <div class="holo-card dark-theme" id="proof-card" tabindex="0" aria-label="Interactive 3D Shareable Proof Holo Card">
+            
+            <!-- Holographic Foil Overlay -->
+            <div class="holo-foil" aria-hidden="true"></div>
+            <!-- Specular Glare Hotspot -->
+            <div class="holo-glare" aria-hidden="true"></div>
+
+            <!-- Card Content Surface -->
+            <div class="holo-content-surface pc-inner">
+              <div class="pc-watermark">ABTALKS</div>
+              
+              <div class="pc-header">
+                <div class="pc-brand">
+                  <span class="pc-logo">ABTALKS</span>
+                  <span class="mono-micro text-dim">BUILD. PROVE. REPEAT.</span>
+                </div>
+                <div class="pc-verified-badge">✓ VERIFIED PROOF</div>
+              </div>
+
+              <div class="pc-main-block">
+                <span class="pc-day-badge mono-micro text-lime">CHALLENGE DAY 12 COMPLETE</span>
+                <h3 class="pc-title">GITHUB PROFILE ANALYZER</h3>
+              </div>
+
+              <div class="pc-student-row">
+                <div class="pc-avatar">AL</div>
+                <div class="pc-student-meta">
+                  <span class="pc-student-name">ALOK SHARMA</span>
+                  <span class="mono-micro text-lime">FRONTEND BUILDER</span>
+                </div>
+              </div>
+
+              <div class="pc-achievement-statement">
+                "Successfully completed Challenge Day 12 of the ABTalks 60-Day Challenge."
+              </div>
+
+              <div class="pc-tech-panel">
+                <div class="pc-tp-item"><span class="mono-micro text-dim">CHALLENGE</span><span class="pc-tp-val">60-Day Builder</span></div>
+                <div class="pc-tp-item"><span class="mono-micro text-dim">DAY</span><span class="pc-tp-val text-lime mono-val">12 / 60</span></div>
+                <div class="pc-tp-item"><span class="mono-micro text-dim">TIME</span><span class="pc-tp-val mono-val">45 MIN</span></div>
+                <div class="pc-tp-item"><span class="mono-micro text-dim">PROOF</span><span class="pc-tp-val text-lime">GitHub ✓ · LinkedIn ✓</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="holo-shadow" aria-hidden="true"></div>
+        </div>
+
+        <div class="pc-actions-row" style="margin-top: 18px;">
+          <button class="btn-secondary" id="download-card-btn"><span>⬇ DOWNLOAD CARD</span></button>
+          <button class="btn-secondary" id="copy-card-link-btn"><span>🔗 COPY LINK</span></button>
+        </div>
+      </section>
+
+      <!-- 11. LINKEDIN CAPTION GENERATOR (REVEALED ON PROOF VERIFICATION) -->
+      <section class="day-section" id="caption-section" style="display:none; margin-top: 32px;">
+        <div class="day-section-label text-violet">// READY TO SHARE?</div>
+        
+        <div class="glass-card day-caption-card spotlight-card spotlight-violet">
+          <div class="dcc-header">
+            <span class="mono-micro text-violet">RECOMMENDED LINKEDIN CAPTION</span>
+            <button class="btn-secondary" style="padding: 4px 10px; font-size: 0.72rem;" id="edit-caption-btn">EDIT</button>
+          </div>
+
+          <div class="dcc-box">
+            <textarea id="caption-text" class="dcc-textarea" readonly>🚀 Challenge Day 12/60 complete!
+
+Today I built a GitHub Profile Analyzer that turns developer activity into useful insights.
+
+Built with:
+• HTML / CSS / JavaScript
+• GitHub REST API
+• Responsive UI & Glassmorphism
+
+One more day of building, one more piece of proof.
+
+#60DayChallenge #ABTalks #BuildInPublic #WebDevelopment #GitHub</textarea>
+          </div>
+
+          <div class="dcc-actions">
+            <button class="btn-secondary" id="copy-caption-btn"><span>COPY CAPTION</span></button>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn-primary" style="text-decoration:none;"><span>SHARE ON LINKEDIN →</span></a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FIXED BOTTOM NAVIGATION DOCK -->
+  <nav class="day-bottom-nav" aria-label="Primary Navigation">
+    <a href="index.html" class="day-nav-item" id="nav-home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>HOME</span>
+    </a>
+    <a href="day12.html" class="day-nav-item day-nav-active" id="nav-today">
+      <div class="day-nav-today-pill">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>TODAY</span>
+      </div>
+    </a>
+    <a href="profile.html" class="day-nav-item" id="nav-profile">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>PROFILE</span>
+    </a>
+  </nav>
+
+  <script type="module" src="src/day12.js"></script>
+</body>
+</html>
